@@ -169,11 +169,11 @@
         y9UserInfo.value = y9_storage.getObjectItem('ssoUserInfo');
         downloadUrl.value =
             import.meta.env.VUE_APP_CONTEXT +
-            'vue/attachment/download?access_token=' +
+            'api/attachment/download?access_token=' +
             y9_storage.getObjectItem(settings.siteTokenKey, 'access_token');
         downloadZipUrl.value =
             import.meta.env.VUE_APP_CONTEXT +
-            'vue/attachment/packDownload?access_token=' +
+            'api/attachment/packDownload?access_token=' +
             y9_storage.getObjectItem(settings.siteTokenKey, 'access_token');
     });
 
@@ -228,7 +228,7 @@
     function download(row) {
         window.open(
             import.meta.env.VUE_APP_CONTEXT +
-                'vue/attachment/download?id=' +
+                'api/attachment/download?id=' +
                 row.id +
                 '&access_token=' +
                 y9_storage.getObjectItem(settings.siteTokenKey, 'access_token')
@@ -245,7 +245,7 @@
         };
         upload.value.url =
             import.meta.env.VUE_APP_CONTEXT +
-            'vue/attachment/upload?access_token=' +
+            'api/attachment/upload?access_token=' +
             y9_storage.getObjectItem(settings.siteTokenKey, 'access_token');
         Object.assign(dialogConfig.value, {
             show: true,

@@ -46,7 +46,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/vue/officeFollow", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/officeFollow", produces = MediaType.APPLICATION_JSON_VALUE)
 public class OfficeFollowRestController {
 
     private final OrgUnitApi orgUnitApi;

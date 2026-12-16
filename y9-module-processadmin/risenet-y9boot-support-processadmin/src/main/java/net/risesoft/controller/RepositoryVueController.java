@@ -34,7 +34,7 @@ import net.risesoft.service.CustomRepositoryService;
 @Validated
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/repository", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/repository", produces = MediaType.APPLICATION_JSON_VALUE)
 public class RepositoryVueController {
 
     private final CustomRepositoryService customRepositoryService;

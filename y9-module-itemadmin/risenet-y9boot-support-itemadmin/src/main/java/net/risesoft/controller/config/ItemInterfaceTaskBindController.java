@@ -25,7 +25,7 @@ import net.risesoft.service.config.ItemInterfaceTaskBindService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/interfaceTaskBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/interfaceTaskBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemInterfaceTaskBindController {
 
     private final ProcessDefinitionApi processDefinitionApi;

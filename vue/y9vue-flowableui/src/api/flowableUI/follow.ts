@@ -18,7 +18,7 @@ export function followList(searchName, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/officeFollow/followList',
+        url: '/api/officeFollow/followList',
         method: 'get',
         params: params
     });
@@ -28,7 +28,7 @@ export function followList(searchName, page, rows) {
 export function getFollowCount() {
     const params = {};
     return flowableRequest({
-        url: '/vue/officeFollow/getFollowCount',
+        url: '/api/officeFollow/getFollowCount',
         method: 'get',
         params: params
     });
@@ -40,7 +40,7 @@ export function saveOfficeFollow(processInstanceId) {
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/officeFollow/saveOfficeFollow',
+        url: '/api/officeFollow/saveOfficeFollow',
         method: 'post',
         params: params
     });
@@ -52,7 +52,7 @@ export function delOfficeFollow(processInstanceId) {
         processInstanceIds: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/officeFollow/delOfficeFollow',
+        url: '/api/officeFollow/delOfficeFollow',
         method: 'post',
         params: params
     });

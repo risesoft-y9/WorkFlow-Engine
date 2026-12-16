@@ -232,7 +232,7 @@
         //导出
         window.open(
             import.meta.env.VUE_APP_PROCESS_CONTEXT +
-                'vue/processModel/exportModel?modelId=' +
+                'api/processModel/exportModel?modelId=' +
                 row.id +
                 '&access_token=' +
                 y9_storage.getObjectItem(settings.siteTokenKey, 'access_token')

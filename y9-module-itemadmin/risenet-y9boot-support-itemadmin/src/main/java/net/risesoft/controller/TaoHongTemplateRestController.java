@@ -45,7 +45,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 @Slf4j
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/taoHongTemplate", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/taoHongTemplate", produces = MediaType.APPLICATION_JSON_VALUE)
 public class TaoHongTemplateRestController {
 
     private final TaoHongTemplateService taoHongTemplateService;

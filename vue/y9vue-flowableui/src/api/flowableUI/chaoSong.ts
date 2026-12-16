@@ -20,7 +20,7 @@ export function search(documentTitle, year, status, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/chaoSong/search',
+        url: '/api/chaoSong/search',
         method: 'get',
         params: params
     });
@@ -32,7 +32,7 @@ export function changeStatus(ids) {
         ids: ids
     };
     return flowableRequest({
-        url: '/vue/chaoSong/changeStatus',
+        url: '/api/chaoSong/changeStatus',
         method: 'post',
         params: params
     });
@@ -45,7 +45,7 @@ export function changeChaoSongState(id, type) {
         type: type
     };
     return flowableRequest({
-        url: '/vue/chaoSong/changeChaoSongState',
+        url: '/api/chaoSong/changeChaoSongState',
         method: 'post',
         params: params
     });
@@ -59,7 +59,7 @@ export function chaoSongData(id, processInstanceId, itembox) {
         itembox: itembox
     };
     return flowableRequest({
-        url: '/vue/document/edit/chaoSong',
+        url: '/api/document/edit/chaoSong',
         method: 'get',
         params: params
     });
@@ -72,7 +72,7 @@ export function monitorChaoSongData(id, processInstanceId) {
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/document/edit/chaoSongAdmin',
+        url: '/api/document/edit/chaoSongAdmin',
         method: 'get',
         params: params
     });
@@ -102,7 +102,7 @@ export function chaoSongSave(
         smsPersonId: smsPersonId
     };
     return flowableRequest({
-        url: '/vue/chaoSong/save',
+        url: '/api/chaoSong/save',
         method: 'post',
         params: params
     });
@@ -118,7 +118,7 @@ export function getChaoSongList(type, userName, processInstanceId, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/chaoSong/list',
+        url: '/api/chaoSong/list',
         method: 'get',
         params: params
     });
@@ -130,7 +130,7 @@ export function deleteList(ids) {
         ids: ids
     };
     return flowableRequest({
-        url: '/vue/chaoSong/deleteList',
+        url: '/api/chaoSong/deleteList',
         method: 'post',
         params: params
     });

@@ -16,7 +16,7 @@ export function getFormInitData(url, processSerialNumber) {
         processSerialNumber: processSerialNumber
     };
     if (url == '') {
-        url = '/vue/y9form/getInitData';
+        url = '/api/y9form/getInitData';
     }
     return flowableRequest({
         url: url,
@@ -31,7 +31,7 @@ export function getFormJson(formId) {
         formId: formId
     };
     return flowableRequest({
-        url: '/vue/y9form/getFormJson',
+        url: '/api/y9form/getFormJson',
         method: 'get',
         params: params
     });
@@ -44,7 +44,7 @@ export function getFormData(formId, processSerialNumber) {
         processSerialNumber: processSerialNumber
     };
     return flowableRequest({
-        url: '/vue/y9form/getFormData',
+        url: '/api/y9form/getFormData',
         method: 'get',
         params: params
     });
@@ -58,7 +58,7 @@ export function getChildTableData(formId, tableId, processSerialNumber) {
         processSerialNumber: processSerialNumber
     };
     return flowableRequest({
-        url: '/vue/y9form/getChildTableData',
+        url: '/api/y9form/getChildTableData',
         method: 'get',
         params: params
     });
@@ -74,7 +74,7 @@ export function saveFormData(formId, jsonData) {
     formData.append('formId', formId);
     formData.append('jsonData', jsonData);
     return flowableRequest({
-        url: '/vue/y9form/saveFormData',
+        url: '/api/y9form/saveFormData',
         method: 'post',
         data: formData
     });
@@ -94,7 +94,7 @@ export function saveChildTableData(formId, tableId, processSerialNumber, jsonDat
     formData.append('tableId', tableId);
     formData.append('processSerialNumber', processSerialNumber);
     return flowableRequest({
-        url: '/vue/y9form/saveChildTableData',
+        url: '/api/y9form/saveChildTableData',
         method: 'post',
         data: formData
     });
@@ -108,7 +108,7 @@ export function delChildTableRow(formId, tableId, guid) {
         guid: guid
     };
     return flowableRequest({
-        url: '/vue/y9form/delChildTableRow',
+        url: '/api/y9form/delChildTableRow',
         method: 'post',
         params: params
     });
@@ -123,7 +123,7 @@ export function getFieldPerm(formId, fieldName, taskDefKey, processDefinitionId)
         processDefinitionId: processDefinitionId
     };
     return flowableRequest({
-        url: '/vue/y9form/getFieldPerm',
+        url: '/api/y9form/getFieldPerm',
         method: 'get',
         params: params
     });
@@ -137,7 +137,7 @@ export function getAllFieldPerm(formId, taskDefKey, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return flowableRequest({
-        url: '/vue/y9form/getAllFieldPerm',
+        url: '/api/y9form/getAllFieldPerm',
         method: 'get',
         params: params
     });
@@ -149,7 +149,7 @@ export function getOptionValueList(type) {
         type: type
     };
     return flowableRequest({
-        url: '/vue/y9form/getOptionValueList',
+        url: '/api/y9form/getOptionValueList',
         method: 'get',
         params: params
     });
@@ -162,7 +162,7 @@ export function getOptionValueList(type) {
  */
 export function getDayOrHour(params) {
     return flowableRequest({
-        url: '/vue/sign/getDayOrHour',
+        url: '/api/sign/getDayOrHour',
         method: 'get',
         params: params
     });
@@ -170,7 +170,7 @@ export function getDayOrHour(params) {
 
 export function getCommonDayOrHour(params) {
     return flowableRequest({
-        url: '/vue/sign/getCommonDayOrHour',
+        url: '/api/sign/getCommonDayOrHour',
         method: 'get',
         params: params
     });
@@ -182,7 +182,7 @@ export function getFormField(itemId) {
         itemId
     };
     return flowableRequest({
-        url: '/vue/y9form/getFormField',
+        url: '/api/y9form/getFormField',
         method: 'get',
         params: params
     });
@@ -194,7 +194,7 @@ export function getFormFieldByFormId(formId) {
         formId
     };
     return flowableRequest({
-        url: '/vue/y9form/getFormFieldByFormId',
+        url: '/api/y9form/getFormFieldByFormId',
         method: 'get',
         params: params
     });

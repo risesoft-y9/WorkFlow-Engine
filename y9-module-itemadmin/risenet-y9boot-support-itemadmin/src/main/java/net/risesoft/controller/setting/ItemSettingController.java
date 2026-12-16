@@ -20,7 +20,7 @@ import net.risesoft.service.setting.impl.ConfSetting;
  * @date 2025/08/28
  */
 @RestController
-@RequestMapping(value = "/vue/itemSetting", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemSetting", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 @Slf4j
 public class ItemSettingController {

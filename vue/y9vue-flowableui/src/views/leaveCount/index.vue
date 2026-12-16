@@ -248,7 +248,7 @@
         let endTime = currFilters.value.endTime == undefined ? '' : currFilters.value.endTime;
         window.open(
             import.meta.env.VUE_APP_CONTEXT +
-                'vue/leaveCount/exportExcel?leaveType=' +
+                'api/leaveCount/exportExcel?leaveType=' +
                 leaveType +
                 '&userName=' +
                 userName +

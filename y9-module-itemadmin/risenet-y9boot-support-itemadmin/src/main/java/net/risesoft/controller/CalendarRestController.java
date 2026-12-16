@@ -22,7 +22,7 @@ import net.risesoft.service.CalendarConfigService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/calendar", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/calendar", produces = MediaType.APPLICATION_JSON_VALUE)
 public class CalendarRestController {
 
     private final CalendarConfigService calendarConfigService;

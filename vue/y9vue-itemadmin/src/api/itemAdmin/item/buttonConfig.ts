@@ -20,7 +20,7 @@ export function getBpmList(processDefinitionId, itemId) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonBind/getBpmList',
+        url: '/api/itemButtonBind/getBpmList',
         method: 'get',
         params: params
     });
@@ -35,7 +35,7 @@ export function getBindList(itemId, processDefinitionId, taskDefKey, buttonType)
         buttonType: buttonType
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonBind/getBindList',
+        url: '/api/itemButtonBind/getBindList',
         method: 'get',
         params: params
     });
@@ -47,7 +47,7 @@ export function removeButton(ids) {
         ids: ids
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonBind/removeBind',
+        url: '/api/itemButtonBind/removeBind',
         method: 'post',
         params: params
     });
@@ -63,7 +63,7 @@ export function saveBindButton(itemId, processDefinitionId, taskDefKey, buttonId
         buttonType: buttonType
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonBind/saveBindButton',
+        url: '/api/itemButtonBind/saveBindButton',
         method: 'post',
         params: params
     });
@@ -78,7 +78,7 @@ export function getButtonList(itemId, processDefinitionId, taskDefKey, buttonTyp
         buttonType: buttonType
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonBind/getButtonList',
+        url: '/api/itemButtonBind/getButtonList',
         method: 'get',
         params: params
     });
@@ -91,7 +91,7 @@ export function copyBind(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonBind/copyBind',
+        url: '/api/itemButtonBind/copyBind',
         method: 'post',
         params: params
     });
@@ -106,7 +106,7 @@ export function getButtonOrderList(itemId, processDefinitionId, taskDefKey, butt
         buttonType: buttonType
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonBind/getButtonOrderList',
+        url: '/api/itemButtonBind/getButtonOrderList',
         method: 'get',
         params: params
     });
@@ -119,7 +119,7 @@ export function saveOrder(idAndTabIndexs) {
     };
     const data = qs.stringify(params);
     return itemAdminRequest({
-        url: '/vue/itemButtonBind/saveOrder',
+        url: '/api/itemButtonBind/saveOrder',
         method: 'post',
         data: data
     });
@@ -132,7 +132,7 @@ export function bindRole(roleIds, itemButtonId) {
         itemButtonId: itemButtonId
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonRole/saveRole',
+        url: '/api/itemButtonRole/saveRole',
         method: 'post',
         params: params
     });
@@ -144,7 +144,7 @@ export function removeRole(ids) {
         ids: ids
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonRole/remove',
+        url: '/api/itemButtonRole/remove',
         method: 'post',
         params: params
     });
@@ -156,7 +156,7 @@ export function getRoleList(itemButtonId) {
         itemButtonId: itemButtonId
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonRole/list',
+        url: '/api/itemButtonRole/list',
         method: 'get',
         params: params
     });

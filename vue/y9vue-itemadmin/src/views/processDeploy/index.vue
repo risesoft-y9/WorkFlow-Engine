@@ -66,7 +66,7 @@
         processDefinitionId: '',
         actionUrl:
             import.meta.env.VUE_APP_CONTEXT +
-            'vue/repository/deploy?access_token=' +
+            'api/repository/deploy?access_token=' +
             y9_storage.getObjectItem(settings.siteTokenKey, 'access_token'),
         deployTableConfig: {
             //人员列表表格配置

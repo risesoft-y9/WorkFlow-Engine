@@ -33,7 +33,7 @@ import net.risesoft.service.WorkListService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/recycle", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/recycle", produces = MediaType.APPLICATION_JSON_VALUE)
 public class RecycleRestController {
 
     private final WorkListService workListService;

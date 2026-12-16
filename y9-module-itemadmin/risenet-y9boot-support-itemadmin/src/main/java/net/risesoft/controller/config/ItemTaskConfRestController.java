@@ -28,7 +28,7 @@ import net.risesoft.service.config.ItemTaskConfService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemTaskConfig", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemTaskConfig", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemTaskConfRestController {
 
     private final ItemTaskConfService taskConfService;

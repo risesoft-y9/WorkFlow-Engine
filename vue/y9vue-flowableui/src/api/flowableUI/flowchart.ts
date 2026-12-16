@@ -14,7 +14,7 @@ var flowableRequest = new Request();
 //获取流程图
 export function getFlowChart(params) {
     return flowableRequest({
-        url: '/vue/processTrack/getFlowChart',
+        url: '/api/processTrack/getFlowChart',
         method: 'get',
         params: params
     });
@@ -26,7 +26,7 @@ export function getTaskList(processInstanceId) {
         processInstanceId
     };
     return flowableRequest({
-        url: '/vue/processTrack/getTaskList',
+        url: '/api/processTrack/getTaskList',
         method: 'get',
         params: params
     });

@@ -31,7 +31,7 @@ import net.risesoft.service.view.ViewTypeService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/viewType", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/viewType", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ViewTypeRestController {
 
     private final ViewTypeService viewTypeService;

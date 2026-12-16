@@ -41,7 +41,7 @@ import net.risesoft.y9.util.Y9Util;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/y9form/item", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/y9form/item", produces = MediaType.APPLICATION_JSON_VALUE)
 public class Y9FormItemBindRestController {
 
     private final Y9FormItemBindService y9FormItemBindService;

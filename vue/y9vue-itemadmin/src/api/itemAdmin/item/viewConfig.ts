@@ -20,7 +20,7 @@ export function getViewList(itemId, viewType) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/itemViewConf/findByItemId',
+        url: '/api/itemViewConf/findByItemId',
         method: 'get',
         params: params
     });
@@ -30,7 +30,7 @@ export function getViewList(itemId, viewType) {
 export function getViewTypeList() {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/viewType/listAll',
+        url: '/api/viewType/listAll',
         method: 'get',
         params: params
     });
@@ -43,7 +43,7 @@ export function getViewInfo(id, itemId) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/itemViewConf/newOrModify',
+        url: '/api/itemViewConf/newOrModify',
         method: 'get',
         params: params
     });
@@ -56,7 +56,7 @@ export function getColumns(tableName, itemId) {
         itemId
     };
     return itemAdminRequest({
-        url: '/vue/itemViewConf/getColumns',
+        url: '/api/itemViewConf/getColumns',
         method: 'get',
         params: params
     });
@@ -66,7 +66,7 @@ export function getColumns(tableName, itemId) {
 export function saveView(itemViewConf) {
     const data = qs.stringify(itemViewConf);
     return itemAdminRequest({
-        url: '/vue/itemViewConf/saveOrUpdate',
+        url: '/api/itemViewConf/saveOrUpdate',
         method: 'post',
         data: data
     });
@@ -84,7 +84,7 @@ export function copyView(ids, viewType) {
         viewType: viewType
     };
     return itemAdminRequest({
-        url: '/vue/itemViewConf/copyView',
+        url: '/api/itemViewConf/copyView',
         method: 'post',
         params: params
     });
@@ -96,7 +96,7 @@ export function removeView(ids) {
         ids: ids
     };
     return itemAdminRequest({
-        url: '/vue/itemViewConf/removeView',
+        url: '/api/itemViewConf/removeView',
         method: 'post',
         params: params
     });
@@ -109,7 +109,7 @@ export function saveOrder(idAndTabIndexs) {
     };
     const data = qs.stringify(params);
     return itemAdminRequest({
-        url: '/vue/itemViewConf/saveOrder',
+        url: '/api/itemViewConf/saveOrder',
         method: 'post',
         data: data
     });

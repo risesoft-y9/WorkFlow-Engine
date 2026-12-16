@@ -27,7 +27,7 @@ import net.risesoft.service.WorkListService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/all", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/all", produces = MediaType.APPLICATION_JSON_VALUE)
 public class AllRestController {
 
     private final WorkListService workListService;

@@ -342,7 +342,7 @@ export default {
         }
       };
       const loading = ElLoading.service({ lock: true, text: '正在处理中', background: 'rgba(0, 0, 0, 0.3)' });
-      let url = import.meta.env.VUE_APP_PROCESS_CONTEXT + "vue/processModel/saveModelXml?access_token=" + y9_storage.getObjectItem(settings.siteTokenKey, 'access_token');
+      let url = import.meta.env.VUE_APP_PROCESS_CONTEXT + "api/processModel/saveModelXml?access_token=" + y9_storage.getObjectItem(settings.siteTokenKey, 'access_token');
       axios.post(url,formData,config).then((res)=>{
           this.$emit("saveModelXml");
           loading.close();

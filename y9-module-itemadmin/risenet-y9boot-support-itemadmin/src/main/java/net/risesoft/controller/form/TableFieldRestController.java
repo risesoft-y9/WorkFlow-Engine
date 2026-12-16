@@ -31,7 +31,7 @@ import net.risesoft.y9.sqlddl.DbMetaDataUtil;
  */
 @Slf4j
 @RestController
-@RequestMapping(value = "/vue/y9form/tableField", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/y9form/tableField", produces = MediaType.APPLICATION_JSON_VALUE)
 public class TableFieldRestController {
 
     private final JdbcTemplate jdbcTemplate4Tenant;

@@ -22,7 +22,7 @@ import net.risesoft.service.ItemDataTransferService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/dataTransfer", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/dataTransfer", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemDataTransferRestController {
 
     private final ItemDataTransferService itemDataTransferService;

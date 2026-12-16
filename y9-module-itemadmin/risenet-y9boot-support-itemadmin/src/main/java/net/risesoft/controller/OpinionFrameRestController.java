@@ -22,7 +22,7 @@ import net.risesoft.service.opinion.OpinionFrameService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/opinionFrame", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/opinionFrame", produces = MediaType.APPLICATION_JSON_VALUE)
 public class OpinionFrameRestController {
 
     private final OpinionFrameService opinionFrameService;

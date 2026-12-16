@@ -19,7 +19,7 @@ export function getBpmList(processDefinitionId, itemId) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/itemOrganWordBind/getBpmList',
+        url: '/api/itemOrganWordBind/getBpmList',
         method: 'get',
         params: params
     });
@@ -33,7 +33,7 @@ export function getBindList(itemId, processDefinitionId, taskDefKey) {
         taskDefKey: taskDefKey
     };
     return itemAdminRequest({
-        url: '/vue/itemOrganWordBind/getBindList',
+        url: '/api/itemOrganWordBind/getBindList',
         method: 'get',
         params: params
     });
@@ -45,7 +45,7 @@ export function removeBind(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/itemOrganWordBind/removeBind',
+        url: '/api/itemOrganWordBind/removeBind',
         method: 'post',
         params: params
     });
@@ -60,7 +60,7 @@ export function saveBind(itemId, processDefinitionId, taskDefKey, custom) {
         custom: custom
     };
     return itemAdminRequest({
-        url: '/vue/itemOrganWordBind/saveBind',
+        url: '/api/itemOrganWordBind/saveBind',
         method: 'post',
         params: params
     });
@@ -73,7 +73,7 @@ export function getOrganWordList(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return itemAdminRequest({
-        url: '/vue/itemOrganWordBind/getOrganWordList',
+        url: '/api/itemOrganWordBind/getOrganWordList',
         method: 'get',
         params: params
     });
@@ -86,7 +86,7 @@ export function copyBind(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return itemAdminRequest({
-        url: '/vue/itemOrganWordBind/copyBind',
+        url: '/api/itemOrganWordBind/copyBind',
         method: 'post',
         params: params
     });
@@ -99,7 +99,7 @@ export function bindRole(roleIds, itemOrganWordBindId) {
         itemOrganWordBindId: itemOrganWordBindId
     };
     return itemAdminRequest({
-        url: '/vue/itemOrganWordRole/bindRole',
+        url: '/api/itemOrganWordRole/bindRole',
         method: 'post',
         params: params
     });
@@ -111,7 +111,7 @@ export function removeRole(ids) {
         ids: ids
     };
     return itemAdminRequest({
-        url: '/vue/itemOrganWordRole/remove',
+        url: '/api/itemOrganWordRole/remove',
         method: 'post',
         params: params
     });
@@ -123,7 +123,7 @@ export function getRoleList(itemOrganWordBindId) {
         itemOrganWordBindId: itemOrganWordBindId
     };
     return itemAdminRequest({
-        url: '/vue/itemOrganWordRole/list',
+        url: '/api/itemOrganWordRole/list',
         method: 'get',
         params: params
     });

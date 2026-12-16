@@ -16,7 +16,7 @@ export function getAddOrDeleteMultiInstance(processInstanceId) {
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/multiInstance/getAddOrDeleteMultiInstance',
+        url: '/api/multiInstance/getAddOrDeleteMultiInstance',
         method: 'get',
         params: params
     });
@@ -33,7 +33,7 @@ export function addExecutionId(processInstanceId, executionId, taskId, userChoic
         num: num
     };
     return flowableRequest({
-        url: '/vue/multiInstance/addExecutionId',
+        url: '/api/multiInstance/addExecutionId',
         method: 'post',
         params: params
     });
@@ -47,7 +47,7 @@ export function removeExecution(executionId, taskId, elementUser) {
         elementUser: elementUser
     };
     return flowableRequest({
-        url: '/vue/multiInstance/removeExecution',
+        url: '/api/multiInstance/removeExecution',
         method: 'post',
         params: params
     });
@@ -62,7 +62,7 @@ export function removeExecution4Sequential(executionId, taskId, elementUser, num
         num: num
     };
     return flowableRequest({
-        url: '/vue/multiInstance/removeExecution4Sequential',
+        url: '/api/multiInstance/removeExecution4Sequential',
         method: 'post',
         params: params
     });
@@ -74,7 +74,7 @@ export function setSponsor(taskId) {
         taskId: taskId
     };
     return flowableRequest({
-        url: '/vue/multiInstance/setSponsor',
+        url: '/api/multiInstance/setSponsor',
         method: 'post',
         params: params
     });

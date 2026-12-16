@@ -66,7 +66,7 @@ import net.risesoft.y9.configuration.Y9Properties;
 @Validated
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/processModel", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/processModel", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ProcessModelVueController {
 
     private final RepositoryService repositoryService;

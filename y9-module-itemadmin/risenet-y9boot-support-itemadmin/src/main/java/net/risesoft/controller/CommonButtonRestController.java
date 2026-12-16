@@ -22,7 +22,7 @@ import net.risesoft.service.CommonButtonService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/commonButton", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/commonButton", produces = MediaType.APPLICATION_JSON_VALUE)
 public class CommonButtonRestController {
 
     private final CommonButtonService commonButtonService;

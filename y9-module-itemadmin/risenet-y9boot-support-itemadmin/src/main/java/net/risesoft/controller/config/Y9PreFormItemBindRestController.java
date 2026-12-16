@@ -26,7 +26,7 @@ import net.risesoft.service.config.Y9PreFormItemBindService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/preFormBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/preFormBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class Y9PreFormItemBindRestController {
 
     private final Y9PreFormItemBindService y9PreFormItemBindService;

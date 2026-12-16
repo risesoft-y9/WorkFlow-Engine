@@ -43,7 +43,7 @@ import net.risesoft.y9.configuration.app.flowble.Y9FlowableProperties;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/item", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/item", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemRestController {
 
     private final ItemApi itemApi;

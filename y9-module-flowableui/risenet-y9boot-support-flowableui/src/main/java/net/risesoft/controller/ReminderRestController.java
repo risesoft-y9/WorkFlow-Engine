@@ -31,7 +31,7 @@ import net.risesoft.service.FlowableReminderService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/reminder", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/reminder", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ReminderRestController {
 
     private final ReminderApi reminderApi;

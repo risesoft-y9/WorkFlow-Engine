@@ -59,7 +59,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/vue/y9form", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/y9form", produces = MediaType.APPLICATION_JSON_VALUE)
 public class Y9FormRestController {
 
     private final TenantApi tenantApi;

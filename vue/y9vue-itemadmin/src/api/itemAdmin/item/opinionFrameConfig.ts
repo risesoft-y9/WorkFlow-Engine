@@ -20,7 +20,7 @@ export function getBpmList(processDefinitionId, itemId) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/getBpmList',
+        url: '/api/itemOpinionFrameBind/getBpmList',
         method: 'get',
         params: params
     });
@@ -34,7 +34,7 @@ export function getBindList(itemId, processDefinitionId, taskDefKey) {
         taskDefKey: taskDefKey
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/getBindList',
+        url: '/api/itemOpinionFrameBind/getBindList',
         method: 'get',
         params: params
     });
@@ -46,7 +46,7 @@ export function removeOpinionFrame(ids) {
         ids: ids
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/remove',
+        url: '/api/itemOpinionFrameBind/remove',
         method: 'post',
         params: params
     });
@@ -61,7 +61,7 @@ export function bindOpinionFrame(itemId, processDefinitionId, taskDefKey, opinio
         opinionFrameNameAndMarks: opinionFrameNameAndMarks
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/bindOpinionFrame',
+        url: '/api/itemOpinionFrameBind/bindOpinionFrame',
         method: 'post',
         params: params
     });
@@ -74,7 +74,7 @@ export function saveModify(id, opinionFrameNameAndMarks) {
         opinionFrameNameAndMarks: opinionFrameNameAndMarks
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/saveModify',
+        url: '/api/itemOpinionFrameBind/saveModify',
         method: 'post',
         params: params
     });
@@ -87,7 +87,7 @@ export function copyBind(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/copyBind',
+        url: '/api/itemOpinionFrameBind/copyBind',
         method: 'post',
         params: params
     });
@@ -103,7 +103,7 @@ export function getOpinionFrameList(itemId, processDefinitionId, taskDefKey, pag
         rows: rows
     };
     return itemAdminRequest({
-        url: '/vue/opinionFrame/list4NotUsed',
+        url: '/api/opinionFrame/list4NotUsed',
         method: 'get',
         params: params
     });
@@ -120,7 +120,7 @@ export function searchOpinionFrame(itemId, processDefinitionId, taskDefKey, keyw
         rows: rows
     };
     return itemAdminRequest({
-        url: '/vue/opinionFrame/search4NotUsed',
+        url: '/api/opinionFrame/search4NotUsed',
         method: 'get',
         params: params
     });
@@ -133,7 +133,7 @@ export function bindRole(roleIds, itemOpinionFrameId) {
         itemOpinionFrameId: itemOpinionFrameId
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameRole/bindRole',
+        url: '/api/itemOpinionFrameRole/bindRole',
         method: 'post',
         params: params
     });
@@ -145,7 +145,7 @@ export function removeRole(ids) {
         ids: ids
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameRole/remove',
+        url: '/api/itemOpinionFrameRole/remove',
         method: 'post',
         params: params
     });
@@ -157,7 +157,7 @@ export function getRoleList(itemOpinionFrameId) {
         itemOpinionFrameId: itemOpinionFrameId
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameRole/list',
+        url: '/api/itemOpinionFrameRole/list',
         method: 'get',
         params: params
     });
@@ -170,7 +170,7 @@ export function changeSignOpinion(id, signOpinion) {
         signOpinion: signOpinion
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/changeSignOpinion',
+        url: '/api/itemOpinionFrameBind/changeSignOpinion',
         method: 'post',
         params: params
     });
@@ -182,7 +182,7 @@ export function getOneClickSetBindList(bindId) {
         bindId: bindId
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/getOneClickSetBindList',
+        url: '/api/itemOpinionFrameBind/getOneClickSetBindList',
         method: 'get',
         params: params
     });
@@ -192,7 +192,7 @@ export function getOneClickSetBindList(bindId) {
 export function saveOneClickSet(itemOpinionFrame) {
     const data = qs.stringify(itemOpinionFrame);
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/saveOneClickSet',
+        url: '/api/itemOpinionFrameBind/saveOneClickSet',
         method: 'post',
         data: data
     });
@@ -204,7 +204,7 @@ export function delOneClickSet(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/delOneClickSet',
+        url: '/api/itemOpinionFrameBind/delOneClickSet',
         method: 'post',
         params: params
     });

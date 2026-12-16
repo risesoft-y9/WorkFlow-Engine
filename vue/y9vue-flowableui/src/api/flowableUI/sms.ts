@@ -16,7 +16,7 @@ var flowableRequest = new Request();
 //保存短信提醒内容 
 export function saveSms(param: SmsParam) {
     return flowableRequest({
-        url: '/vue/smsDetail/saveOrUpdate',
+        url: '/api/smsDetail/saveOrUpdate',
         method: 'post',
         data: param,
         cType: true

@@ -41,7 +41,7 @@ import net.risesoft.y9.util.Y9BeanUtil;
 @RequiredArgsConstructor
 @Validated
 @Slf4j
-@RequestMapping(value = "/vue/itemOpinionFrameBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemOpinionFrameBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemOpinionFrameBindRestController {
 
     private final ItemOpinionFrameBindService itemOpinionFrameBindService;

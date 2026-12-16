@@ -18,7 +18,7 @@ export function getCalendar(month) {
         month: month
     };
     return itemAdminRequest({
-        url: '/vue/calendar/getCalendar',
+        url: '/api/calendar/getCalendar',
         method: 'get',
         params: params
     });
@@ -31,7 +31,7 @@ export function saveCalendar(startDate, type) {
         type: type
     };
     return itemAdminRequest({
-        url: '/vue/calendar/saveCalendar',
+        url: '/api/calendar/saveCalendar',
         method: 'post',
         params: params
     });
@@ -43,7 +43,7 @@ export function delCalendar(startDate) {
         startDate: startDate
     };
     return itemAdminRequest({
-        url: '/vue/calendar/delCalendar',
+        url: '/api/calendar/delCalendar',
         method: 'post',
         params: params
     });

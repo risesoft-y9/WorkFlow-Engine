@@ -20,7 +20,7 @@ export function runningList(processInstanceId, page, rows) {
         rows: rows
     };
     return processAdminRequest({
-        url: '/vue/processInstance/runningList',
+        url: '/api/processInstance/runningList',
         method: 'get',
         params: params
     });
@@ -34,7 +34,7 @@ export function deleteProcessInstance(processInstanceId) {
         reason: ''
     };
     return processAdminRequest({
-        url: '/vue/processInstance/delete',
+        url: '/api/processInstance/delete',
         method: 'post',
         params: params
     });
@@ -47,7 +47,7 @@ export function switchSuspendOrActive(state, processInstanceId) {
         processInstanceId: processInstanceId
     };
     return processAdminRequest({
-        url: '/vue/processInstance/switchSuspendOrActive',
+        url: '/api/processInstance/switchSuspendOrActive',
         method: 'post',
         params: params
     });
@@ -59,7 +59,7 @@ export function getTaskList(processInstanceId) {
         processInstanceId: processInstanceId
     };
     return processAdminRequest({
-        url: '/vue/variable/getTaskList',
+        url: '/api/variable/getTaskList',
         method: 'get',
         params: params
     });
@@ -71,7 +71,7 @@ export function taskVarList(taskId) {
         taskId: taskId
     };
     return processAdminRequest({
-        url: '/vue/variable/taskVarList',
+        url: '/api/variable/taskVarList',
         method: 'get',
         params: params
     });
@@ -84,7 +84,7 @@ export function deleteTaskVar(taskId, key) {
         key: key
     };
     return processAdminRequest({
-        url: '/vue/variable/deleteTaskVar',
+        url: '/api/variable/deleteTaskVar',
         method: 'post',
         params: params
     });
@@ -97,7 +97,7 @@ export function getTaskVariable(taskId, key) {
         key: key
     };
     return processAdminRequest({
-        url: '/vue/variable/getTaskVariable',
+        url: '/api/variable/getTaskVariable',
         method: 'get',
         params: params
     });
@@ -112,7 +112,7 @@ export function saveTaskVariable(type, taskId, key, value) {
         value: value
     };
     return processAdminRequest({
-        url: '/vue/variable/saveTaskVariable',
+        url: '/api/variable/saveTaskVariable',
         method: 'post',
         params: params
     });
@@ -124,7 +124,7 @@ export function processVarList(processInstanceId) {
         processInstanceId: processInstanceId
     };
     return processAdminRequest({
-        url: '/vue/variable/processVarList',
+        url: '/api/variable/processVarList',
         method: 'get',
         params: params
     });
@@ -137,7 +137,7 @@ export function deleteProcessVar(processInstanceId, key) {
         key: key
     };
     return processAdminRequest({
-        url: '/vue/variable/deleteProcessVar',
+        url: '/api/variable/deleteProcessVar',
         method: 'post',
         params: params
     });
@@ -150,7 +150,7 @@ export function getProcessVariable(processInstanceId, key) {
         key: key
     };
     return processAdminRequest({
-        url: '/vue/variable/getProcessVariable',
+        url: '/api/variable/getProcessVariable',
         method: 'get',
         params: params
     });
@@ -165,7 +165,7 @@ export function saveProcessVariable(type, processInstanceId, key, value) {
         value: value
     };
     return processAdminRequest({
-        url: '/vue/variable/saveProcessVariable',
+        url: '/api/variable/saveProcessVariable',
         method: 'post',
         params: params
     });

@@ -19,7 +19,7 @@ import net.risesoft.service.attachment.AttachmentTypeService;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/attachmentType", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/attachmentType", produces = MediaType.APPLICATION_JSON_VALUE)
 public class AttachmentTypeRestController {
 
     private final AttachmentTypeService attachmentTypeService;

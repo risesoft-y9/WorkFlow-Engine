@@ -19,7 +19,7 @@ export function getOptionClassList() {
         name: ''
     };
     return itemAdminRequest({
-        url: '/vue/y9form/optionClass/getOptionClassList',
+        url: '/api/y9form/optionClass/getOptionClassList',
         method: 'get',
         params: params
     });
@@ -31,7 +31,7 @@ export function getOptionClass(type) {
         type: type
     };
     return itemAdminRequest({
-        url: '/vue/y9form/optionClass/getOptionClass',
+        url: '/api/y9form/optionClass/getOptionClass',
         method: 'get',
         params: params
     });
@@ -41,7 +41,7 @@ export function getOptionClass(type) {
 export function saveOptionClass(optionClass) {
     const data = qs.stringify(optionClass);
     return itemAdminRequest({
-        url: '/vue/y9form/optionClass/saveOptionClass',
+        url: '/api/y9form/optionClass/saveOptionClass',
         method: 'post',
         data: data
     });
@@ -53,7 +53,7 @@ export function delOptionClass(type) {
         type: type
     };
     return itemAdminRequest({
-        url: '/vue/y9form/optionClass/delOptionClass',
+        url: '/api/y9form/optionClass/delOptionClass',
         method: 'post',
         params: params
     });
@@ -65,7 +65,7 @@ export function getOptionValueList(type) {
         type: type
     };
     return itemAdminRequest({
-        url: '/vue/y9form/optionClass/getOptionValueList',
+        url: '/api/y9form/optionClass/getOptionValueList',
         method: 'get',
         params: params
     });
@@ -77,7 +77,7 @@ export function getOptionValue(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/y9form/optionClass/getOptionValue',
+        url: '/api/y9form/optionClass/getOptionValue',
         method: 'get',
         params: params
     });
@@ -87,7 +87,7 @@ export function getOptionValue(id) {
 export function saveOptionValue(optionValue) {
     const data = qs.stringify(optionValue);
     return itemAdminRequest({
-        url: '/vue/y9form/optionClass/saveOptionValue',
+        url: '/api/y9form/optionClass/saveOptionValue',
         method: 'post',
         data: data
     });
@@ -99,7 +99,7 @@ export function delOptionValue(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/y9form/optionClass/delOptionValue',
+        url: '/api/y9form/optionClass/delOptionValue',
         method: 'post',
         params: params
     });
@@ -111,7 +111,7 @@ export function updateOptionValue(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/y9form/optionClass/updateOptionValue',
+        url: '/api/y9form/optionClass/updateOptionValue',
         method: 'post',
         params: params
     });
@@ -123,7 +123,7 @@ export function saveOrder(ids) {
         ids: ids
     };
     return itemAdminRequest({
-        url: '/vue/y9form/optionClass/saveOrder',
+        url: '/api/y9form/optionClass/saveOrder',
         method: 'post',
         params: params
     });

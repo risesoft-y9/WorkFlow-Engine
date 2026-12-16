@@ -17,7 +17,7 @@ var itemAdminRequest = new Request();
 export function dynamicRoleList() {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/dynamicRole/dynamicRoleList',
+        url: '/api/dynamicRole/dynamicRoleList',
         method: 'get',
         params: params
     });
@@ -29,7 +29,7 @@ export function getDynamicRole(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/dynamicRole/getDynamicRole',
+        url: '/api/dynamicRole/getDynamicRole',
         method: 'get',
         params: params
     });
@@ -39,7 +39,7 @@ export function getDynamicRole(id) {
 export function saveOrUpdate(dynamicRole) {
     const data = qs.stringify(dynamicRole);
     return itemAdminRequest({
-        url: '/vue/dynamicRole/saveOrUpdate',
+        url: '/api/dynamicRole/saveOrUpdate',
         method: 'post',
         data: data
     });
@@ -51,7 +51,7 @@ export function removeDynamicRole(dynamicRoleIds) {
         dynamicRoleIds: dynamicRoleIds
     };
     return itemAdminRequest({
-        url: '/vue/dynamicRole/remove',
+        url: '/api/dynamicRole/remove',
         method: 'post',
         params: params
     });
@@ -63,7 +63,7 @@ export function removeDynamicRole(dynamicRoleIds) {
 export function deptPropCategory() {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/dynamicRole/deptPropCategory',
+        url: '/api/dynamicRole/deptPropCategory',
         method: 'get',
         params: params
     });
@@ -75,7 +75,7 @@ export function deptPropCategory() {
 export function publicRole() {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/dynamicRole/publicRole',
+        url: '/api/dynamicRole/publicRole',
         method: 'get',
         params: params
     });
@@ -89,7 +89,7 @@ export function getClasses() {
         packageName: 'net.risesoft.service.dynamicrole.impl'
     };
     return itemAdminRequest({
-        url: '/vue/dynamicRole/getClasses',
+        url: '/api/dynamicRole/getClasses',
         method: 'get',
         params: params
     });

@@ -243,7 +243,7 @@ y9:
                 allowBasicAuthentication: true
                 allowFormEncodedBodyParameter: true
                 allowUriQueryParameter: true
-                protectedUrlPatterns: /vue/*,/editor/*,/modeler*
+                protectedUrlPatterns: /api/*,/editor/*,/modeler*
                 opaque:
                     client-id: clientid_oidc
                     client-secret: secret_oidc

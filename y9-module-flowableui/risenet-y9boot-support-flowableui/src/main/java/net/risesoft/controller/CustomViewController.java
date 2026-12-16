@@ -28,7 +28,7 @@ import net.risesoft.pojo.Y9Result;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/customView", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/customView", produces = MediaType.APPLICATION_JSON_VALUE)
 @Slf4j
 public class CustomViewController {
 

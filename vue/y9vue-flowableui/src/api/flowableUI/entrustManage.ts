@@ -17,7 +17,7 @@ var flowableRequest = new Request();
 export function getEntrustList() {
     const params = {};
     return flowableRequest({
-        url: '/vue/entrust/getEntrustList',
+        url: '/api/entrust/getEntrustList',
         method: 'get',
         params: params
     });
@@ -33,7 +33,7 @@ export function deleteEntrust(id) {
         id
     };
     return flowableRequest({
-        url: '/vue/entrust/deleteEntrust',
+        url: '/api/entrust/deleteEntrust',
         method: 'POST',
         params: params
     });
@@ -49,7 +49,7 @@ export function saveOrUpdate(jsonData) {
         jsonData: jsonData
     };
     return flowableRequest({
-        url: '/vue/entrust/saveOrUpdate',
+        url: '/api/entrust/saveOrUpdate',
         method: 'post',
         params: params
     });
@@ -59,7 +59,7 @@ export function saveOrUpdate(jsonData) {
 export function getOrgList(param) {
     const params = {};
     return flowableRequest({
-        url: '/vue/entrust/getOrgList',
+        url: '/api/entrust/getOrgList',
         method: 'get',
         params: params
     });
@@ -72,7 +72,7 @@ export function getOrgTree(param) {
         treeType: param.treeType
     };
     return flowableRequest({
-        url: '/vue/entrust/getOrgTree',
+        url: '/api/entrust/getOrgTree',
         method: 'get',
         params: params
     });
@@ -85,7 +85,7 @@ export function treeSearch(param) {
         treeType: param.treeType
     };
     return flowableRequest({
-        url: '/vue/entrust/treeSearch',
+        url: '/api/entrust/treeSearch',
         method: 'get',
         params: params
     });

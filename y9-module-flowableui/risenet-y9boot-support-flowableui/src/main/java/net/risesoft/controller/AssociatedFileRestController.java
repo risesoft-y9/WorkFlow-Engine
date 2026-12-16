@@ -34,7 +34,7 @@ import net.risesoft.service.SearchService;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/vue/associatedFile", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/associatedFile", produces = MediaType.APPLICATION_JSON_VALUE)
 public class AssociatedFileRestController {
 
     private final SearchService searchService;

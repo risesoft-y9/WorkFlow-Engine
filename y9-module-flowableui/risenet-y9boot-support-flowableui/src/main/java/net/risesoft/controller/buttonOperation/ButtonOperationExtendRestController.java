@@ -63,7 +63,7 @@ import net.risesoft.y9.Y9FlowableHolder;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/buttonOperation/extend", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/buttonOperation/extend", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ButtonOperationExtendRestController {
 
     private final DocumentApi documentApi;

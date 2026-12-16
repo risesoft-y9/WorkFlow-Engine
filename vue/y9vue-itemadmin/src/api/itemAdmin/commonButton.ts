@@ -17,7 +17,7 @@ var itemAdminRequest = new Request();
 export function getCommonButtonList() {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/commonButton/getCommonButtonList',
+        url: '/api/commonButton/getCommonButtonList',
         method: 'get',
         params: params
     });
@@ -29,7 +29,7 @@ export function getCommonButton(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/commonButton/getCommonButton',
+        url: '/api/commonButton/getCommonButton',
         method: 'get',
         params: params
     });
@@ -39,7 +39,7 @@ export function getCommonButton(id) {
 export function saveOrUpdate(commonButton) {
     const data = qs.stringify(commonButton);
     return itemAdminRequest({
-        url: '/vue/commonButton/saveOrUpdate',
+        url: '/api/commonButton/saveOrUpdate',
         method: 'post',
         data: data
     });
@@ -51,7 +51,7 @@ export function removeCommonButton(commonButtonIds) {
         commonButtonIds: commonButtonIds
     };
     return itemAdminRequest({
-        url: '/vue/commonButton/removeCommonButtons',
+        url: '/api/commonButton/removeCommonButtons',
         method: 'post',
         params: params
     });
@@ -63,7 +63,7 @@ export function checkCustomId(customId) {
         customId: customId
     };
     return itemAdminRequest({
-        url: '/vue/commonButton/checkCustomId',
+        url: '/api/commonButton/checkCustomId',
         method: 'get',
         params: params
     });
@@ -75,7 +75,7 @@ export function getBindListByButtonId(buttonId) {
         buttonId: buttonId
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonBind/getBindListByButtonId',
+        url: '/api/itemButtonBind/getBindListByButtonId',
         method: 'get',
         params: params
     });
@@ -87,7 +87,7 @@ export function deleteBind(id) {
         ids: id
     };
     return itemAdminRequest({
-        url: '/vue/itemButtonBind/removeBind',
+        url: '/api/itemButtonBind/removeBind',
         method: 'post',
         params: params
     });

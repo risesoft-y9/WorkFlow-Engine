@@ -28,7 +28,7 @@ import net.risesoft.service.organword.OrganWordService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemOrganWordBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemOrganWordBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemOrganWordBindController {
 
     private final ItemOrganWordBindService itemOrganWordBindService;

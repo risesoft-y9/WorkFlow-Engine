@@ -17,7 +17,7 @@ import net.risesoft.service.config.RelatedProcessService;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/relatedProcess", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/relatedProcess", produces = MediaType.APPLICATION_JSON_VALUE)
 public class RelatedProcessRestController {
 
     private final RelatedProcessService relatedProcessService;

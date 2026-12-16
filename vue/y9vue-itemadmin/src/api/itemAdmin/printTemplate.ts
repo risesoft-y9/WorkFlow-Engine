@@ -18,7 +18,7 @@ export function getPrintTemplateList(fileName) {
         fileName: fileName
     };
     return itemAdminRequest({
-        url: '/vue/printTemplate/getPrintTemplateList',
+        url: '/api/printTemplate/getPrintTemplateList',
         method: 'get',
         params: params
     });
@@ -29,7 +29,7 @@ export function uploadTemplate(file) {
     let formData = new FormData();
     formData.append('files', file);
     return itemAdminRequest({
-        url: '/vue/printTemplate/uploadTemplate',
+        url: '/api/printTemplate/uploadTemplate',
         method: 'post',
         data: formData
     });
@@ -41,7 +41,7 @@ export function deletePrintTemplate(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/printTemplate/deletePrintTemplate',
+        url: '/api/printTemplate/deletePrintTemplate',
         method: 'post',
         params: params
     });
@@ -51,7 +51,7 @@ export function deletePrintTemplate(id) {
 export function download(id) {
     const params = { id: id };
     return itemAdminRequest({
-        url: '/vue/printTemplate/download',
+        url: '/api/printTemplate/download',
         method: 'get',
         params: params
     });

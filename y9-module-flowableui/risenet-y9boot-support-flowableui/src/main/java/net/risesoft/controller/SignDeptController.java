@@ -29,7 +29,7 @@ import net.risesoft.pojo.Y9Result;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/signDept", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/signDept", produces = MediaType.APPLICATION_JSON_VALUE)
 @Slf4j
 public class SignDeptController {
 

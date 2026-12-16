@@ -38,7 +38,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 @RestController
 @RequiredArgsConstructor
 @Slf4j
-@RequestMapping(value = "/vue/itemWordBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemWordBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemWordTemplateBindController {
 
     private final WordTemplateService wordTemplateService;

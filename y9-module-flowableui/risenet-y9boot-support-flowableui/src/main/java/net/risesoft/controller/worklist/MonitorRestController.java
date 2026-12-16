@@ -42,7 +42,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/vue/monitor", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/monitor", produces = MediaType.APPLICATION_JSON_VALUE)
 public class MonitorRestController {
 
     private final MonitorService monitorService;

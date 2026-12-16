@@ -56,7 +56,7 @@ import net.risesoft.y9.configuration.app.flowble.Y9FlowableProperties;
 @RestController
 @Slf4j
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/main", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/main", produces = MediaType.APPLICATION_JSON_VALUE)
 public class MainRestController {
 
     private static final String DRAFT_COUNT_KEY = "draftCount";

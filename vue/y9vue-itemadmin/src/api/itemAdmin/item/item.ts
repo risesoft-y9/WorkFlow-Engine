@@ -17,7 +17,7 @@ var itemAdminRequest = new Request();
 export function getItemList() {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/item/list',
+        url: '/api/item/list',
         method: 'get',
         params: params
     });
@@ -29,7 +29,7 @@ export function getItemData(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/item/newOrModify',
+        url: '/api/item/newOrModify',
         method: 'get',
         params: params
     });
@@ -39,7 +39,7 @@ export function getItemData(id) {
 export function readAppIconFile() {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/item/readAppIconFile',
+        url: '/api/item/readAppIconFile',
         method: 'get',
         params: params
     });
@@ -51,7 +51,7 @@ export function searchIcon(name) {
         name: name
     };
     return itemAdminRequest({
-        url: '/vue/item/searchAppIcon',
+        url: '/api/item/searchAppIcon',
         method: 'get',
         params: params
     });
@@ -64,7 +64,7 @@ export function saveItem(item) {
     };
     const data = qs.stringify(params);
     return itemAdminRequest({
-        url: '/vue/item/save',
+        url: '/api/item/save',
         method: 'post',
         data: data
     });
@@ -77,7 +77,7 @@ export function saveExtendProps(item) {
     };
     const data = qs.stringify(params);
     return itemAdminRequest({
-        url: '/vue/item/saveExtendProps',
+        url: '/api/item/saveExtendProps',
         method: 'post',
         data: data
     });
@@ -89,7 +89,7 @@ export function deleteItem(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/item/delete',
+        url: '/api/item/delete',
         method: 'post',
         params: params
     });
@@ -101,7 +101,7 @@ export function copyItem(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/item/copyItem',
+        url: '/api/item/copyItem',
         method: 'post',
         params: params
     });
@@ -114,7 +114,7 @@ export function saveOrder(idAndTabIndexs) {
     };
     const data = qs.stringify(params);
     return itemAdminRequest({
-        url: '/vue/item/saveOrder',
+        url: '/api/item/saveOrder',
         method: 'post',
         data: data
     });
@@ -126,7 +126,7 @@ export function publishToSystemApp(itemId) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/item/publishToSystemApp',
+        url: '/api/item/publishToSystemApp',
         method: 'post',
         params: params
     });

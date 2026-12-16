@@ -14,7 +14,7 @@ var flowableRequest = new Request();
 export function getItemList() {
     const params = {};
     return flowableRequest({
-        url: '/vue/item/getItemList',
+        url: '/api/item/getItemList',
         method: 'get',
         params: params
     });
@@ -26,7 +26,7 @@ export function getItem(itemId) {
         itemId: itemId
     };
     return flowableRequest({
-        url: '/vue/main/getItem',
+        url: '/api/main/getItem',
         method: 'get',
         params: params
     });
@@ -36,7 +36,7 @@ export function getItem(itemId) {
 export function getRole() {
     const params = {};
     return flowableRequest({
-        url: '/vue/main/getRole',
+        url: '/api/main/getRole',
         method: 'get',
         params: params
     });
@@ -46,7 +46,7 @@ export function getRole() {
 export function getPositionList(count, itemId) {
     const params = { count: count, itemId: itemId };
     return flowableRequest({
-        url: '/vue/main/getPositionList',
+        url: '/api/main/getPositionList',
         method: 'get',
         params: params
     });
@@ -60,7 +60,7 @@ export function getTaskOrProcessInfo(taskId, processInstanceId, type) {
         type: type
     };
     return flowableRequest({
-        url: '/vue/main/getTaskOrProcessInfo',
+        url: '/api/main/getTaskOrProcessInfo',
         method: 'get',
         params: params
     });
@@ -72,7 +72,7 @@ export function addData(itemId) {
         itemId: itemId
     };
     return flowableRequest({
-        url: '/vue/document/add',
+        url: '/api/document/add',
         method: 'get',
         params: params
     });
@@ -84,7 +84,7 @@ export function getFormInitData(url, processSerialNumber) {
         processSerialNumber: processSerialNumber
     };
     if (url == '') {
-        url = '/vue/y9form/getInitData';
+        url = '/api/y9form/getInitData';
     }
     return flowableRequest({
         url: url,
@@ -99,7 +99,7 @@ export function getTodoData(taskId) {
         taskId: taskId
     };
     return flowableRequest({
-        url: '/vue/document/edit/todo',
+        url: '/api/document/edit/todo',
         method: 'get',
         params: params
     });
@@ -111,7 +111,7 @@ export function getDoingData(documentId, processInstanceId) {
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/document/edit/doing',
+        url: '/api/document/edit/doing',
         method: 'get',
         params: params
     });
@@ -123,7 +123,7 @@ export function getDoneData(documentId, processInstanceId) {
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/document/edit/done',
+        url: '/api/document/edit/done',
         method: 'get',
         params: params
     });
@@ -135,7 +135,7 @@ export function getMonitorDoingData(documentId, processInstanceId) {
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/document/edit/doingAdmin',
+        url: '/api/document/edit/doingAdmin',
         method: 'get',
         params: params
     });
@@ -147,7 +147,7 @@ export function getMonitorDoneData(documentId, processInstanceId) {
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/document/edit/doneAdmin',
+        url: '/api/document/edit/doneAdmin',
         method: 'get',
         params: params
     });
@@ -159,7 +159,7 @@ export function getMonitorChaoSongData(documentId, processInstanceId) {
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/document/edit/doneAdmin',
+        url: '/api/document/edit/doneAdmin',
         method: 'get',
         params: params
     });
@@ -169,7 +169,7 @@ export function getMonitorChaoSongData(documentId, processInstanceId) {
 export function getReadCount() {
     const params = {};
     return flowableRequest({
-        url: '/vue/main/getReadCount',
+        url: '/api/main/getReadCount',
         method: 'get',
         params: params
     });

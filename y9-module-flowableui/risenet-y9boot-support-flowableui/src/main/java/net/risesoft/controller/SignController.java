@@ -32,7 +32,7 @@ import net.risesoft.util.Y9DateTimeUtils;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/sign", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/sign", produces = MediaType.APPLICATION_JSON_VALUE)
 @Slf4j
 public class SignController {
 

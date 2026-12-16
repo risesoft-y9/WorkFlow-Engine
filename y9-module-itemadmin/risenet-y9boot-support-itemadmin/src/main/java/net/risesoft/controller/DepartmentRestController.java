@@ -30,7 +30,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/department", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/department", produces = MediaType.APPLICATION_JSON_VALUE)
 public class DepartmentRestController {
 
     private final OrgUnitApi orgUnitApi;

@@ -26,7 +26,7 @@ import net.risesoft.pojo.Y9Result;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/document/add", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/document/add", produces = MediaType.APPLICATION_JSON_VALUE)
 public class DocumentAddRestController {
 
     private final DocumentApi documentApi;

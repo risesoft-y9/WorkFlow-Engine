@@ -35,7 +35,7 @@ import net.risesoft.pojo.Y9Result;
 @Slf4j
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/processTrack", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/processTrack", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ProcessTrackRestController {
 
     private final ProcessTrackApi processTrackApi;

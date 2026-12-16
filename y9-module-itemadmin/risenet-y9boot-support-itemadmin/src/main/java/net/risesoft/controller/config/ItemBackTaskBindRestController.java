@@ -28,7 +28,7 @@ import net.risesoft.y9.util.Y9Util;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemBackTaskBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemBackTaskBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemBackTaskBindRestController {
 
     private final ItemBackTaskConfService itemBackTaskConfService;

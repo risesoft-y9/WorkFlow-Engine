@@ -25,7 +25,7 @@ import net.risesoft.service.config.ItemWordConfService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemWordConf", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemWordConf", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemWordConfRestController {
 
     private final ItemWordConfService itemWordConfService;

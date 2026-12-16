@@ -43,7 +43,7 @@ import net.risesoft.y9public.service.Y9FileStoreService;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/vue/docWord", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/docWord", produces = MediaType.APPLICATION_JSON_VALUE)
 public class DocumentWordRestController {
 
     private final Y9FileStoreService y9FileStoreService;

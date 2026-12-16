@@ -58,7 +58,7 @@ import net.risesoft.util.Y9DateTimeUtils;
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/json", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/json", produces = MediaType.APPLICATION_JSON_VALUE)
 public class JsonImAndExportRestController {
 
     private final InterfaceService interfaceService;

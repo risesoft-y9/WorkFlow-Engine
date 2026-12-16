@@ -29,7 +29,7 @@ import net.risesoft.service.form.Y9FormService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/y9form", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/y9form", produces = MediaType.APPLICATION_JSON_VALUE)
 public class FormRestController {
 
     private final Y9FormService y9FormService;

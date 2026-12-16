@@ -19,7 +19,7 @@ export function getBpmList(processDefinitionId, itemId) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/itemPerm/getBpmList',
+        url: '/api/itemPerm/getBpmList',
         method: 'get',
         params: params
     });
@@ -33,7 +33,7 @@ export function getBindList(itemId, processDefinitionId, taskDefKey) {
         taskDefKey: taskDefKey
     };
     return itemAdminRequest({
-        url: '/vue/itemPerm/getBindList',
+        url: '/api/itemPerm/getBindList',
         method: 'get',
         params: params
     });
@@ -45,7 +45,7 @@ export function deleteBind(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/itemPerm/delete',
+        url: '/api/itemPerm/delete',
         method: 'post',
         params: params
     });
@@ -55,7 +55,7 @@ export function deleteBind(id) {
 export function dynamicRole() {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/dynamicRole/list',
+        url: '/api/dynamicRole/list',
         method: 'get',
         params: params
     });
@@ -65,7 +65,7 @@ export function dynamicRole() {
 export function getRole() {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/role/findRole',
+        url: '/api/role/findRole',
         method: 'get',
         params: params
     });
@@ -76,7 +76,7 @@ export function getRoleById(param) {
         id: param.parentId
     };
     return itemAdminRequest({
-        url: '/vue/role/findRole',
+        url: '/api/role/findRole',
         method: 'get',
         params: params
     });
@@ -90,7 +90,7 @@ export function findRoleMember(param) {
         treeType: param.treeType
     };
     return itemAdminRequest({
-        url: '/vue/role/findRoleMember',
+        url: '/api/role/findRoleMember',
         method: 'get',
         params: params
     });
@@ -102,7 +102,7 @@ export function getDept(param) {
         id: param == undefined ? '' : param.parentId
     };
     return itemAdminRequest({
-        url: '/vue/department/findDeptById',
+        url: '/api/department/findDeptById',
         method: 'get',
         params: params
     });
@@ -118,7 +118,7 @@ export function searchDeptAndPosition(param) {
         name: param == undefined ? '' : param.key
     };
     return itemAdminRequest({
-        url: '/vue/department/searchDeptAndPosition',
+        url: '/api/department/searchDeptAndPosition',
         method: 'get',
         params: params
     });
@@ -128,7 +128,7 @@ export function searchDeptAndPosition(param) {
 export function getOrgList(param) {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/department/getOrgList',
+        url: '/api/department/getOrgList',
         method: 'get',
         params: params
     });
@@ -141,7 +141,7 @@ export function getOrgTree(param) {
         treeType: param.treeType
     };
     return itemAdminRequest({
-        url: '/vue/department/getOrgTree',
+        url: '/api/department/getOrgTree',
         method: 'get',
         params: params
     });
@@ -154,7 +154,7 @@ export function treeSearch(param) {
         treeType: param.treeType
     };
     return itemAdminRequest({
-        url: '/vue/department/treeSearch',
+        url: '/api/department/treeSearch',
         method: 'get',
         params: params
     });
@@ -166,7 +166,7 @@ export function getDeptPerson(param) {
         id: param == undefined ? '' : param.parentId
     };
     return itemAdminRequest({
-        url: '/vue/department/findDeptAndUserById',
+        url: '/api/department/findDeptAndUserById',
         method: 'get',
         params: params
     });
@@ -182,7 +182,7 @@ export function searchDept(param) {
         name: param == undefined ? '' : param.key
     };
     return itemAdminRequest({
-        url: '/vue/department/searchDept',
+        url: '/api/department/searchDept',
         method: 'get',
         params: params
     });
@@ -198,7 +198,7 @@ export function saveBind(itemId, processDefinitionId, taskDefKey, roleId, roleTy
         roleType: roleType
     };
     return itemAdminRequest({
-        url: '/vue/itemPerm/saveBind',
+        url: '/api/itemPerm/saveBind',
         method: 'post',
         params: params
     });
@@ -211,7 +211,7 @@ export function copyPerm(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return itemAdminRequest({
-        url: '/vue/itemPerm/copyPerm',
+        url: '/api/itemPerm/copyPerm',
         method: 'post',
         params: params
     });
@@ -224,7 +224,7 @@ export function removePerm(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return itemAdminRequest({
-        url: '/vue/itemPerm/removePerm',
+        url: '/api/itemPerm/removePerm',
         method: 'post',
         params: params
     });

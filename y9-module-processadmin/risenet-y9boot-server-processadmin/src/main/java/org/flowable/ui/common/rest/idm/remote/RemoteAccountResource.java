@@ -41,7 +41,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @date 2023/01/03
  */
 @RestController
-@RequestMapping({"/app", "/"})
+@RequestMapping({"/api/app"})
 public class RemoteAccountResource implements InitializingBean {
 
     private static final String ADMIN_KEY = "admin";

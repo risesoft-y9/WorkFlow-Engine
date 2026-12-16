@@ -21,7 +21,7 @@ import net.risesoft.pojo.Y9Result;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemProcessDefinition", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemProcessDefinition", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemProcessDefinitionRestController {
 
     private final RepositoryApi repositoryApi;

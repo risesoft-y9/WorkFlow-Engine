@@ -33,7 +33,7 @@ import net.risesoft.y9.configuration.app.y9itemadmin.Y9ItemAdminProperties;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemPerm", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemPerm", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemPermissionRestController {
 
     private final ItemPermissionService itemPermissionService;

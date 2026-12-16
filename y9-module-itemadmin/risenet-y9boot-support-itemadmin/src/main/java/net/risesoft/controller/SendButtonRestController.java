@@ -22,7 +22,7 @@ import net.risesoft.service.SendButtonService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/sendButton", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/sendButton", produces = MediaType.APPLICATION_JSON_VALUE)
 public class SendButtonRestController {
 
     private final SendButtonService sendButtonService;

@@ -16,7 +16,7 @@ export function draftViewConf(itemId) {
         itemId: itemId
     };
     return flowableRequest({
-        url: '/vue/draft/draftViewConf',
+        url: '/api/draft/draftViewConf',
         method: 'get',
         params: params
     });
@@ -31,7 +31,7 @@ export function getDraftList(itemId, searchTerm, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/draft/draftList',
+        url: '/api/draft/draftList',
         method: 'get',
         params: params
     });
@@ -46,7 +46,7 @@ export function getDraftRecycleList(itemId, searchTerm, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/draft/draftRecycleList',
+        url: '/api/draft/draftRecycleList',
         method: 'get',
         params: params
     });
@@ -58,7 +58,7 @@ export function removeDraft(ids) {
         ids: ids
     };
     return flowableRequest({
-        url: '/vue/draft/removeDraft',
+        url: '/api/draft/removeDraft',
         method: 'post',
         params: params
     });
@@ -70,7 +70,7 @@ export function deleteDraft(ids) {
         ids: ids
     };
     return flowableRequest({
-        url: '/vue/draft/deleteDraft',
+        url: '/api/draft/deleteDraft',
         method: 'post',
         params: params
     });
@@ -82,7 +82,7 @@ export function reduction(id) {
         id: id
     };
     return flowableRequest({
-        url: '/vue/draft/reduction',
+        url: '/api/draft/reduction',
         method: 'post',
         params: params
     });
@@ -96,7 +96,7 @@ export function openDraft(processSerialNumber, itemId) {
         draftRecycle: ''
     };
     return flowableRequest({
-        url: '/vue/document/edit/draft',
+        url: '/api/document/edit/draft',
         method: 'get',
         params: params
     });
@@ -120,7 +120,7 @@ export function saveDraft(processSerialNumber, itemId, processDefinitionKey, num
     formData.append('level', level);
     formData.append('title', title);
     return flowableRequest({
-        url: '/vue/draft/saveDraft',
+        url: '/api/draft/saveDraft',
         method: 'post',
         data: formData
     });

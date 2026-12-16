@@ -16,7 +16,7 @@ export function processList(processInstanceId) {
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/processTrack/processList',
+        url: '/api/processTrack/processList',
         method: 'get',
         params: params
     });
@@ -28,7 +28,7 @@ export function historyList(processInstanceId) {
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/processTrack/historyList',
+        url: '/api/processTrack/historyList',
         method: 'get',
         params: params
     });

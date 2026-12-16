@@ -33,7 +33,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/speakInfo", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/speakInfo", produces = MediaType.APPLICATION_JSON_VALUE)
 public class SpeakInfoRestController {
 
     private final SpeakInfoApi speakInfoApi;

@@ -23,7 +23,7 @@ import net.risesoft.service.form.Y9FormOptionClassService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/y9form/optionClass", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/y9form/optionClass", produces = MediaType.APPLICATION_JSON_VALUE)
 public class OptionClassRestController {
 
     private final Y9FormOptionClassService y9FormOptionClassService;

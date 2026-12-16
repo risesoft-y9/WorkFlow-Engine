@@ -26,7 +26,7 @@ import net.risesoft.pojo.Y9Result;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/userChoise", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/userChoise", produces = MediaType.APPLICATION_JSON_VALUE)
 public class UserChoiseRestController {
 
     private final DocumentApi documentApi;

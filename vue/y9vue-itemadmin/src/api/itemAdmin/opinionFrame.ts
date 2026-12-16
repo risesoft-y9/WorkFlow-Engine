@@ -20,7 +20,7 @@ export function opinionFrameList(page, rows) {
         rows: rows
     };
     return itemAdminRequest({
-        url: '/vue/opinionFrame/list',
+        url: '/api/opinionFrame/list',
         method: 'get',
         params: params
     });
@@ -32,7 +32,7 @@ export function getOpinionFrame(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/opinionFrame/getOpinionFrame',
+        url: '/api/opinionFrame/getOpinionFrame',
         method: 'get',
         params: params
     });
@@ -42,7 +42,7 @@ export function getOpinionFrame(id) {
 export function saveOrUpdate(opinionFrame) {
     const data = qs.stringify(opinionFrame);
     return itemAdminRequest({
-        url: '/vue/opinionFrame/saveOrUpdate',
+        url: '/api/opinionFrame/saveOrUpdate',
         method: 'post',
         data: data
     });
@@ -54,7 +54,7 @@ export function removeOpinionFrame(ids) {
         ids: ids
     };
     return itemAdminRequest({
-        url: '/vue/opinionFrame/remove',
+        url: '/api/opinionFrame/remove',
         method: 'post',
         params: params
     });
@@ -68,7 +68,7 @@ export function searchOpinionFrame(page, rows, keyword) {
         rows: rows
     };
     return itemAdminRequest({
-        url: '/vue/opinionFrame/search',
+        url: '/api/opinionFrame/search',
         method: 'get',
         params: params
     });
@@ -80,7 +80,7 @@ export function getBindListByMark(mark) {
         mark: mark
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/getBindListByMark',
+        url: '/api/itemOpinionFrameBind/getBindListByMark',
         method: 'get',
         params: params
     });
@@ -92,7 +92,7 @@ export function deleteBind(id) {
         ids: id
     };
     return itemAdminRequest({
-        url: '/vue/itemOpinionFrameBind/remove',
+        url: '/api/itemOpinionFrameBind/remove',
         method: 'post',
         params: params
     });

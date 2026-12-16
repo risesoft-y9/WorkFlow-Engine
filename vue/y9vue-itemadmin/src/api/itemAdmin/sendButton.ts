@@ -17,7 +17,7 @@ var itemAdminRequest = new Request();
 export function getSendButtonList() {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/sendButton/getSendButtonList',
+        url: '/api/sendButton/getSendButtonList',
         method: 'get',
         params: params
     });
@@ -29,7 +29,7 @@ export function getSendButton(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/sendButton/getSendButton',
+        url: '/api/sendButton/getSendButton',
         method: 'get',
         params: params
     });
@@ -39,7 +39,7 @@ export function getSendButton(id) {
 export function saveSendButton(sendButton) {
     const data = qs.stringify(sendButton);
     return itemAdminRequest({
-        url: '/vue/sendButton/saveOrUpdate',
+        url: '/api/sendButton/saveOrUpdate',
         method: 'post',
         data: data
     });
@@ -51,7 +51,7 @@ export function removeSendButton(sendButtonIds) {
         sendButtonIds: sendButtonIds
     };
     return itemAdminRequest({
-        url: '/vue/sendButton/removeSendButtons',
+        url: '/api/sendButton/removeSendButtons',
         method: 'post',
         params: params
     });
@@ -63,7 +63,7 @@ export function checkSendCustomId(customId) {
         customId: customId
     };
     return itemAdminRequest({
-        url: '/vue/sendButton/checkCustomId',
+        url: '/api/sendButton/checkCustomId',
         method: 'get',
         params: params
     });

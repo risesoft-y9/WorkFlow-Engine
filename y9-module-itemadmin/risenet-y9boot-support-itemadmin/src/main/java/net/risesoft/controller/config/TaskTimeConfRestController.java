@@ -27,7 +27,7 @@ import net.risesoft.service.config.TaskTimeConfService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/taskTimeConfig", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/taskTimeConfig", produces = MediaType.APPLICATION_JSON_VALUE)
 public class TaskTimeConfRestController {
 
     private final TaskTimeConfService taskTimeConfService;

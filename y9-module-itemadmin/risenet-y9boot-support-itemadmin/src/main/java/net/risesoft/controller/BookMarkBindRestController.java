@@ -19,7 +19,7 @@ import net.risesoft.service.BookMarkBindService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/bookMarkBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/bookMarkBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class BookMarkBindRestController {
 
     private final BookMarkBindService bookMarkBindService;

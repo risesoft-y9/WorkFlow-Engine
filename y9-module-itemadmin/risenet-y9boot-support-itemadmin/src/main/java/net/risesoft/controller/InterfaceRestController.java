@@ -26,7 +26,7 @@ import net.risesoft.service.InterfaceService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/interface", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/interface", produces = MediaType.APPLICATION_JSON_VALUE)
 public class InterfaceRestController {
 
     private final InterfaceService interfaceService;

@@ -33,7 +33,7 @@ import net.risesoft.service.WorkListService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/done", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/done", produces = MediaType.APPLICATION_JSON_VALUE)
 public class DoneRestController {
 
     private final WorkListService workListService;

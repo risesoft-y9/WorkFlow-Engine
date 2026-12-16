@@ -38,7 +38,7 @@ export function saveProcessParam(
     formData.append('level', level);
     formData.append('customItem', customItem);
     return flowableRequest({
-        url: '/vue/processParam/saveOrUpdate',
+        url: '/api/processParam/saveOrUpdate',
         method: 'POST',
         data: formData
     });

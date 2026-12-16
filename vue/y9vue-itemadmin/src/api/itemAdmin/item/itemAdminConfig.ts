@@ -18,7 +18,7 @@ export function getProcessDefinitionList(processDefineKey) {
         processDefineKey: processDefineKey
     };
     return itemAdminRequest({
-        url: '/vue/itemProcessDefinition/getProcessDefinitionList',
+        url: '/api/itemProcessDefinition/getProcessDefinitionList',
         method: 'get',
         params: params
     });

@@ -37,7 +37,7 @@ import net.risesoft.y9.json.Y9JsonUtil;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/opinionSign", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/opinionSign", produces = MediaType.APPLICATION_JSON_VALUE)
 public class OpinionSignRestController {
 
     private final OpinionSignApi opinionSignApi;

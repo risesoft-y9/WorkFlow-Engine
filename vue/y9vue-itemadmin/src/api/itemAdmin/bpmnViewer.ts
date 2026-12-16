@@ -18,7 +18,7 @@ export function getTaskList(processInstanceId) {
         processInstanceId
     };
     return itemAdminRequest({
-        url: '/vue/bpmnViewer/getTaskList',
+        url: '/api/bpmnViewer/getTaskList',
         method: 'get',
         params: params
     });

@@ -42,7 +42,7 @@ import net.risesoft.y9public.service.Y9FileStoreService;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/vue/newWord", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/newWord", produces = MediaType.APPLICATION_JSON_VALUE)
 public class NewWordController {
 
     private static final String CONTENT_DIS_KEY = "Content-Disposition";

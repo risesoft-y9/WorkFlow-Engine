@@ -18,7 +18,7 @@ export const getModelList = async () => {
         resourceId: ''
     };
     return await processAdminRequest({
-        url: '/vue/processModel/getModelList',
+        url: '/api/processModel/getModelList',
         method: 'get',
         params: params
     });
@@ -32,7 +32,7 @@ export const getModelXml = async (modelId) => {
         modelId
     };
     return await processAdminRequest({
-        url: '/vue/processModel/getModelXml',
+        url: '/api/processModel/getModelXml',
         method: 'get',
         params: params
     });
@@ -44,7 +44,7 @@ export const deleteModel = async (modelId) => {
         modelId: modelId
     };
     return await processAdminRequest({
-        url: '/vue/processModel/deleteModel',
+        url: '/api/processModel/deleteModel',
         method: 'post',
         params: params
     });
@@ -58,7 +58,7 @@ export const createModel = async (name, key, description) => {
         description: description
     };
     return await processAdminRequest({
-        url: '/vue/processModel/create',
+        url: '/api/processModel/create',
         method: 'post',
         params: params
     });
@@ -70,7 +70,7 @@ export const deployModel = async (modelId) => {
         modelId: modelId
     };
     return await processAdminRequest({
-        url: '/vue/processModel/deployModel',
+        url: '/api/processModel/deployModel',
         method: 'post',
         params: params
     });
@@ -80,7 +80,7 @@ export const importModel = async (params) => {
     var data = new FormData();
     data.append('file', params.file);
     return await processAdminRequest({
-        url: '/vue/processModel/import',
+        url: '/api/processModel/import',
         method: 'POST',
         headers: {
             'Content-Type': 'multipart/form-data'

@@ -476,7 +476,7 @@
         uploadLoading.value = true;
         const loading = ElLoading.service({ lock: true, text: '正在处理中', background: 'rgba(0, 0, 0, 0.3)' });
         axios
-            .post(import.meta.env.VUE_APP_CONTEXT + 'vue/item/uploadItemIcon', formData, config)
+            .post(import.meta.env.VUE_APP_CONTEXT + 'api/item/uploadItemIcon', formData, config)
             .then((res) => {
                 loading.close();
                 if (res.data.success) {

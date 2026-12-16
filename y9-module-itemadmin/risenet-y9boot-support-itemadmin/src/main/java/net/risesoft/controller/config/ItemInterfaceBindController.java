@@ -22,7 +22,7 @@ import net.risesoft.service.config.ItemInterfaceBindService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemInterfaceBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemInterfaceBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemInterfaceBindController {
 
     private final ItemInterfaceBindService itemInterfaceBindService;

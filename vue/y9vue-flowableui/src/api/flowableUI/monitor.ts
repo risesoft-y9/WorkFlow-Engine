@@ -22,7 +22,7 @@ export function deptList(itemId, searchName, userName, state, year, page, rows) 
         rows
     };
     return flowableRequest({
-        url: '/vue/monitor/deptList',
+        url: '/api/monitor/deptList',
         method: 'get',
         params: params
     });
@@ -37,7 +37,7 @@ export function getmonitorDoingList(itemId, searchTerm, page, rows) {
         rows
     };
     return flowableRequest({
-        url: '/vue/monitor/monitorDoingList',
+        url: '/api/monitor/monitorDoingList',
         method: 'get',
         params: params
     });
@@ -52,7 +52,7 @@ export function getmonitorDoneList(itemId, searchTerm, page, rows) {
         rows
     };
     return flowableRequest({
-        url: '/vue/monitor/monitorDoneList',
+        url: '/api/monitor/monitorDoneList',
         method: 'get',
         params: params
     });
@@ -64,7 +64,7 @@ export function removeProcess(processInstanceIds) {
         processInstanceIds
     };
     return flowableRequest({
-        url: '/vue/monitor/removeProcess',
+        url: '/api/monitor/removeProcess',
         method: 'post',
         params: params
     });
@@ -82,7 +82,7 @@ export function monitorBanjianList(searchName, itemId, userName, state, year, pa
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/monitor/list',
+        url: '/api/monitor/list',
         method: 'get',
         params: params
     });
@@ -101,7 +101,7 @@ export function monitorChaosongList(searchName, itemId, senderName, userName, st
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/monitor/chaoSongList',
+        url: '/api/monitor/chaoSongList',
         method: 'get',
         params: params
     });
@@ -111,7 +111,7 @@ export function monitorChaosongList(searchName, itemId, senderName, userName, st
 export function getAllItemList() {
     const params = {};
     return flowableRequest({
-        url: '/vue/main/getAllItemList',
+        url: '/api/main/getAllItemList',
         method: 'get',
         params: params
     });

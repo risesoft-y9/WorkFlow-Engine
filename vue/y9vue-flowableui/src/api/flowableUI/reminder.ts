@@ -18,7 +18,7 @@ export function taskList(processInstanceId, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/reminder/taskList',
+        url: '/api/reminder/taskList',
         method: 'get',
         params: params
     });
@@ -33,7 +33,7 @@ export function reminderList(type, processInstanceId, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/reminder/reminderList',
+        url: '/api/reminder/reminderList',
         method: 'get',
         params: params
     });
@@ -47,7 +47,7 @@ export function saveReminder(processInstanceId, taskIds, msgContent) {
         msgContent: msgContent
     };
     return flowableRequest({
-        url: '/vue/reminder/saveReminder',
+        url: '/api/reminder/saveReminder',
         method: 'POST',
         params: params
     });
@@ -60,7 +60,7 @@ export function updateReminder(id, msgContent) {
         msgContent: msgContent
     };
     return flowableRequest({
-        url: '/vue/reminder/updateReminder',
+        url: '/api/reminder/updateReminder',
         method: 'POST',
         params: params
     });
@@ -72,7 +72,7 @@ export function deleteList(ids) {
         ids: ids
     };
     return flowableRequest({
-        url: '/vue/reminder/deleteList',
+        url: '/api/reminder/deleteList',
         method: 'post',
         params: params
     });
@@ -86,7 +86,7 @@ export function reminderMeList(taskId, page, rows) {
         page: page
     };
     return flowableRequest({
-        url: '/vue/reminder/reminderMeList',
+        url: '/api/reminder/reminderMeList',
         method: 'get',
         params: params
     });
@@ -98,7 +98,7 @@ export function setReadTime(ids) {
         ids: ids
     };
     return flowableRequest({
-        url: '/vue/reminder/setReadTime',
+        url: '/api/reminder/setReadTime',
         method: 'post',
         params: params
     });
@@ -110,7 +110,7 @@ export function remindTaskList(processInstanceId) {
         processInstanceId
     };
     return flowableRequest({
-        url: '/vue/remindInstance/taskList',
+        url: '/api/remindInstance/taskList',
         method: 'get',
         params: params
     });
@@ -122,7 +122,7 @@ export function getBpmList(processInstanceId) {
         processInstanceId
     };
     return flowableRequest({
-        url: '/vue/remindInstance/getBpmList',
+        url: '/api/remindInstance/getBpmList',
         method: 'get',
         params: params
     });
@@ -137,7 +137,7 @@ export function saveRemindInstance(processInstanceId, taskIds, process, arriveTa
         completeTaskKey
     };
     return flowableRequest({
-        url: '/vue/remindInstance/saveRemindInstance',
+        url: '/api/remindInstance/saveRemindInstance',
         method: 'post',
         params: params
     });

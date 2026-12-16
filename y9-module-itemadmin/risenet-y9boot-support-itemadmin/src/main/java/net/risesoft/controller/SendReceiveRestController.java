@@ -39,7 +39,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/sendReceive", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/sendReceive", produces = MediaType.APPLICATION_JSON_VALUE)
 public class SendReceiveRestController {
 
     private final ReceiveDeptAndPersonService receiveDeptAndPersonService;

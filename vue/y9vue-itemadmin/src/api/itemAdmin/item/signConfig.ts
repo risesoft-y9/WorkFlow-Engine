@@ -20,7 +20,7 @@ export function getBpmList(processDefinitionId, itemId) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/itemTaskConfig/getBpmList',
+        url: '/api/itemTaskConfig/getBpmList',
         method: 'get',
         params: params
     });
@@ -30,7 +30,7 @@ export function getBpmList(processDefinitionId, itemId) {
 export function saveBind(signConfig) {
     const data = qs.stringify(signConfig);
     return itemAdminRequest({
-        url: '/vue/itemTaskConfig/saveBind',
+        url: '/api/itemTaskConfig/saveBind',
         method: 'post',
         data: data
     });
@@ -43,7 +43,7 @@ export function copyBind(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return itemAdminRequest({
-        url: '/vue/itemTaskConfig/copyTaskConfig',
+        url: '/api/itemTaskConfig/copyTaskConfig',
         method: 'post',
         params: params
     });

@@ -22,7 +22,7 @@ import net.risesoft.service.config.ItemSystemService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemSystem", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemSystem", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemSystemController {
 
     private final ItemSystemService itemSystemService;

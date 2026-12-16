@@ -81,7 +81,7 @@ import net.risesoft.y9.json.Y9JsonUtil;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/buttonOperation", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/buttonOperation", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ButtonOperationRestController {
 
     // 在类的常量定义区域添加以下常量定义

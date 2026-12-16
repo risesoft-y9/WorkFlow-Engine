@@ -39,7 +39,7 @@ import net.risesoft.service.form.Y9TableService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemViewConf", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemViewConf", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemViewConfRestController {
 
     private final Y9FormItemBindService y9FormItemBindService;

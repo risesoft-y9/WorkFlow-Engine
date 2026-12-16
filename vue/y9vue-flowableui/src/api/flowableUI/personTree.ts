@@ -21,7 +21,7 @@ export function findAllPermUser(itemId, processDefinitionId, taskDefKey, princip
         id: id
     };
     return flowableRequest({
-        url: '/vue/rolePerson/findAllPermUser',
+        url: '/api/rolePerson/findAllPermUser',
         method: 'get',
         params: params
     });
@@ -38,7 +38,7 @@ export function findPermUserByName(param) {
         name: param.name
     };
     return flowableRequest({
-        url: '/vue/rolePerson/findPermUserByName',
+        url: '/api/rolePerson/findPermUserByName',
         method: 'get',
         params: params
     });
@@ -52,7 +52,7 @@ export function findCsUser(principalType, processInstanceId, id) {
         id: id
     };
     return flowableRequest({
-        url: '/vue/rolePerson/findCsUser',
+        url: '/api/rolePerson/findCsUser',
         method: 'get',
         params: params
     });
@@ -66,7 +66,7 @@ export function findCsUserSearch(param) {
         name: param.name
     };
     return flowableRequest({
-        url: '/vue/rolePerson/findCsUserSearch',
+        url: '/api/rolePerson/findCsUserSearch',
         method: 'get',
         params: params
     });

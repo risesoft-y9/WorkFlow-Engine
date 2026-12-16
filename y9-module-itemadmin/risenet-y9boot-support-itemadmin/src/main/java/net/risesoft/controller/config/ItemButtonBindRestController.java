@@ -37,7 +37,7 @@ import net.risesoft.service.core.ItemService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemButtonBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemButtonBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemButtonBindRestController {
 
     private final ItemButtonBindService itemButtonBindService;

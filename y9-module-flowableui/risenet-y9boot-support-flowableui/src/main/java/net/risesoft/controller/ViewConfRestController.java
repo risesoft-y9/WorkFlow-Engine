@@ -28,7 +28,7 @@ import net.risesoft.pojo.Y9Result;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/viewConf", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/viewConf", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ViewConfRestController {
 
     private final ItemViewConfApi itemViewConfApi;
