@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,7 +28,7 @@ import net.risesoft.service.config.ItemTaskConfService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemTaskConfig", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemTaskConfig", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemTaskConfRestController {
 
     private final ItemTaskConfService taskConfService;

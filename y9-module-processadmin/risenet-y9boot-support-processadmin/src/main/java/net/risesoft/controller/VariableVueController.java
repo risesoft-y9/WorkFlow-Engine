@@ -40,7 +40,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 @Validated
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/variable", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/variable", produces = MediaType.APPLICATION_JSON_VALUE)
 public class VariableVueController {
 
     private final CustomVariableService customVariableService;

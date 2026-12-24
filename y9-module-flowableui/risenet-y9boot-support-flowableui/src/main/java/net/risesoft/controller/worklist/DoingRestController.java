@@ -3,7 +3,6 @@ package net.risesoft.controller.worklist;
 import java.util.List;
 import java.util.Map;
 
-
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,7 +33,7 @@ import net.risesoft.service.WorkListService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/doing", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/doing", produces = MediaType.APPLICATION_JSON_VALUE)
 public class DoingRestController {
 
     private final WorkListService workListService;

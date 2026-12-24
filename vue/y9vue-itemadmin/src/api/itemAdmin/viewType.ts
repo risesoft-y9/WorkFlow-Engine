@@ -20,7 +20,7 @@ export function viewTypeList(page, rows) {
         rows: rows
     };
     return itemAdminRequest({
-        url: '/vue/viewType/list',
+        url: '/api/viewType/list',
         method: 'get',
         params: params
     });
@@ -32,7 +32,7 @@ export function getViewType(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/viewType/findById',
+        url: '/api/viewType/findById',
         method: 'get',
         params: params
     });
@@ -42,7 +42,7 @@ export function getViewType(id) {
 export function saveOrUpdate(viewType) {
     const data = qs.stringify(viewType);
     return itemAdminRequest({
-        url: '/vue/viewType/saveOrUpdate',
+        url: '/api/viewType/saveOrUpdate',
         method: 'post',
         data: data
     });
@@ -54,7 +54,7 @@ export function removeViewType(ids) {
         ids: ids
     };
     return itemAdminRequest({
-        url: '/vue/viewType/remove',
+        url: '/api/viewType/remove',
         method: 'post',
         params: params
     });

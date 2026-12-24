@@ -59,7 +59,7 @@ import net.risesoft.y9public.service.Y9FileStoreService;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/y9Word", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/open/y9Word", produces = MediaType.APPLICATION_JSON_VALUE)
 public class Y9WordController {
 
     private static final String CONTENT_DIS_KEY = "Content-Disposition";

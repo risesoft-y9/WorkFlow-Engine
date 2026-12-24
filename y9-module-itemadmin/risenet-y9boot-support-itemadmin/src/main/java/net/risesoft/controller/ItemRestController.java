@@ -49,7 +49,7 @@ import jodd.util.Base64;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/item", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/item", produces = MediaType.APPLICATION_JSON_VALUE)
 @Slf4j
 public class ItemRestController {
 

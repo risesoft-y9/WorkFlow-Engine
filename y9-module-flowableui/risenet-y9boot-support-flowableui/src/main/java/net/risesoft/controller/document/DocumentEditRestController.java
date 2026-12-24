@@ -2,7 +2,6 @@ package net.risesoft.controller.document;
 
 import javax.validation.constraints.NotBlank;
 
-
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,7 +31,7 @@ import net.risesoft.pojo.Y9Result;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/document/edit", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/document/edit", produces = MediaType.APPLICATION_JSON_VALUE)
 public class DocumentEditRestController {
 
     private final DocumentApi documentApi;

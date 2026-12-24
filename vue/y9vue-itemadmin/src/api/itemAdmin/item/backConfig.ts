@@ -19,7 +19,7 @@ export function getBpmList(processDefinitionId, itemId) {
         itemId
     };
     return itemAdminRequest({
-        url: '/vue/itemBackTaskBind/getBpmList',
+        url: '/api/itemBackTaskBind/getBpmList',
         method: 'get',
         params: params
     });
@@ -33,7 +33,7 @@ export function getBindList(itemId, processDefinitionId, taskDefKey) {
         taskDefKey
     };
     return itemAdminRequest({
-        url: '/vue/itemBackTaskBind/getBindList',
+        url: '/api/itemBackTaskBind/getBindList',
         method: 'get',
         params: params
     });
@@ -48,7 +48,7 @@ export function removeBind(itemId, processDefinitionId, taskDefKey,removeTaskKey
         removeTaskKey
     };
     return itemAdminRequest({
-        url: '/vue/itemBackTaskBind/removeBind',
+        url: '/api/itemBackTaskBind/removeBind',
         method: 'post',
         params: params
     });
@@ -63,7 +63,7 @@ export function saveBindTask(itemId, processDefinitionId, taskDefKey, bindTaskDe
         bindTaskDefKey
     };
     return itemAdminRequest({
-        url: '/vue/itemBackTaskBind/saveBindTask',
+        url: '/api/itemBackTaskBind/saveBindTask',
         method: 'post',
         params: params
     });

@@ -2,7 +2,6 @@ package net.risesoft.controller;
 
 import java.util.List;
 
-
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,7 +21,7 @@ import net.risesoft.pojo.Y9Result;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemProcessDefinition", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemProcessDefinition", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemProcessDefinitionRestController {
 
     private final RepositoryApi repositoryApi;

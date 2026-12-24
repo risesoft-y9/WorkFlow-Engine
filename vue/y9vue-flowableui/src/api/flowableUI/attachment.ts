@@ -21,7 +21,7 @@ export function getAttachmentList(processSerialNumber, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/attachment/getAttachmentList',
+        url: '/api/attachment/getAttachmentList',
         method: 'get',
         params: params
     });
@@ -37,7 +37,7 @@ export function saveAttachment(processSerialNumber, processInstanceId, taskId, f
     formData.append('fileSource', fileSource);
     formData.append('describes', '1');
     return flowableRequest({
-        url: '/vue/attachment/upload',
+        url: '/api/attachment/upload',
         method: 'post',
         data: formData
     });
@@ -49,7 +49,7 @@ export function download(id) {
         id: id
     };
     return flowableRequest({
-        url: '/vue/attachment/download',
+        url: '/api/attachment/download',
         method: 'get',
         params: params
     });
@@ -58,7 +58,7 @@ export function download(id) {
 //删除附件
 export function delAttachment(params: IdsParam) {
     return flowableRequest({
-        url: '/vue/attachment/delFile',
+        url: '/api/attachment/delFile',
         method: 'post',
         data: params,
         cType: true
@@ -75,7 +75,7 @@ export function getAttachmentConfig(attachmentType) {
         attachmentType: attachmentType
     };
     return flowableRequest({
-        url: '/vue/attachment/getAttachmentConfig',
+        url: '/api/attachment/getAttachmentConfig',
         method: 'get',
         params: params
     });
@@ -84,7 +84,7 @@ export function getAttachmentConfig(attachmentType) {
 //保存排序
 export function saveOrder(param: IdsParam) {
     return flowableRequest({
-        url: '/vue/attachment/saveOrder',
+        url: '/api/attachment/saveOrder',
         method: 'post',
         data: param,
         cType: true

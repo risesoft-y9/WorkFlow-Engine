@@ -23,7 +23,7 @@ import net.risesoft.service.config.ItemButtonRoleService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemButtonRole", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemButtonRole", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemButtonRoleRestController {
 
     private final ItemButtonRoleService itemButtonRoleService;

@@ -22,7 +22,7 @@ import net.risesoft.service.ProcessTrackService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/processTrack", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/processTrack", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ProcessHistoryRestController {
 
     private final ProcessTrackService processTrackService;

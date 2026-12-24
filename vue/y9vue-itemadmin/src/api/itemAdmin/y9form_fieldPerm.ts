@@ -19,7 +19,7 @@ export function getBpmList(formId, fieldName) {
         fieldName: fieldName
     };
     return itemAdminRequest({
-        url: '/vue/y9form/fieldPerm/getBpmList',
+        url: '/api/y9form/fieldPerm/getBpmList',
         method: 'get',
         params: params
     });
@@ -34,7 +34,7 @@ export function saveRoleChoice(formId, fieldName, taskDefKey, roleNames, roleIds
     formData.append('roleNames', roleNames);
     formData.append('roleIds', roleIds);
     return itemAdminRequest({
-        url: '/vue/y9form/fieldPerm/saveRoleChoice',
+        url: '/api/y9form/fieldPerm/saveRoleChoice',
         method: 'post',
         data: formData
     });
@@ -47,7 +47,7 @@ export function saveNodePerm(formId, fieldName, taskDefKey) {
     formData.append('fieldName', fieldName);
     formData.append('taskDefKey', taskDefKey);
     return itemAdminRequest({
-        url: '/vue/y9form/fieldPerm/saveNodePerm',
+        url: '/api/y9form/fieldPerm/saveNodePerm',
         method: 'post',
         data: formData
     });
@@ -60,7 +60,7 @@ export function deleteRole(formId, fieldName, taskDefKey) {
     formData.append('fieldName', fieldName);
     formData.append('taskDefKey', taskDefKey);
     return itemAdminRequest({
-        url: '/vue/y9form/fieldPerm/deleteRole',
+        url: '/api/y9form/fieldPerm/deleteRole',
         method: 'post',
         data: formData
     });
@@ -73,7 +73,7 @@ export function delNodePerm(formId, fieldName, taskDefKey) {
     formData.append('fieldName', fieldName);
     formData.append('taskDefKey', taskDefKey);
     return itemAdminRequest({
-        url: '/vue/y9form/fieldPerm/delNodePerm',
+        url: '/api/y9form/fieldPerm/delNodePerm',
         method: 'post',
         data: formData
     });
@@ -86,7 +86,7 @@ export function countPerm(formId, fieldName) {
         fieldName: fieldName
     };
     return itemAdminRequest({
-        url: '/vue/y9form/fieldPerm/countPerm',
+        url: '/api/y9form/fieldPerm/countPerm',
         method: 'get',
         params: params
     });
@@ -98,7 +98,7 @@ export function getAllPerm(formId) {
         formId
     };
     return itemAdminRequest({
-        url: '/vue/y9form/fieldPerm/getAllPerm',
+        url: '/api/y9form/fieldPerm/getAllPerm',
         method: 'get',
         params: params
     });

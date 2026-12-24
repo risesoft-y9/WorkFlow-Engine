@@ -77,7 +77,7 @@
         formData.append('access_token', y9_storage.getObjectItem(settings.siteTokenKey, 'access_token'));
         try {
             axios
-                .post(import.meta.env.VUE_APP_CONTEXT + 'vue/json/importJson', formData, config)
+                .post(import.meta.env.VUE_APP_CONTEXT + 'api/json/importJson', formData, config)
                 .then((res) => {
                     loading.close();
                     if (res.data.success) {
@@ -103,7 +103,7 @@
         let type = props.paramObject.type;
         window.open(
             import.meta.env.VUE_APP_CONTEXT +
-                'vue/json/exportJson?id=' +
+                'api/json/exportJson?id=' +
                 id +
                 '&type=' +
                 type +

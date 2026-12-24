@@ -23,7 +23,7 @@ import net.risesoft.service.config.ItemOrganWordRoleService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemOrganWordRole", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemOrganWordRole", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemOrganWordRoleController {
 
     private final ItemOrganWordRoleService itemOrganWordRoleService;

@@ -4,7 +4,6 @@ import java.util.Map;
 
 import javax.validation.constraints.NotBlank;
 
-
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,7 +31,7 @@ import net.risesoft.service.FlowableReminderService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/reminder", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/reminder", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ReminderRestController {
 
     private final ReminderApi reminderApi;

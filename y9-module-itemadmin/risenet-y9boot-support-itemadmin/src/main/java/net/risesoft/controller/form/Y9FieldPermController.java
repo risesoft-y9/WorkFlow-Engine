@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,7 +38,7 @@ import net.risesoft.service.core.ItemService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/y9form/fieldPerm", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/y9form/fieldPerm", produces = MediaType.APPLICATION_JSON_VALUE)
 public class Y9FieldPermController {
 
     private final Y9FormItemBindRepository y9FormItemBindRepository;

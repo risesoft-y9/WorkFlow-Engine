@@ -19,7 +19,7 @@ export function copyAllBind(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return itemAdminRequest({
-        url: '/vue/item/copyAllBind',
+        url: '/api/item/copyAllBind',
         method: 'post',
         params: params
     });

@@ -37,7 +37,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/bpmnViewer", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/bpmnViewer", produces = MediaType.APPLICATION_JSON_VALUE)
 public class BpmnViewerRestController {
 
     private final HistoricActivityApi historicActivityApi;

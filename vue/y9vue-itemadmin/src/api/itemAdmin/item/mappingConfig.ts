@@ -20,7 +20,7 @@ export function getList(itemId, mappingId) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/itemMappingConf/getList',
+        url: '/api/itemMappingConf/getList',
         method: 'get',
         params: params
     });
@@ -34,7 +34,7 @@ export function getConfInfo(id, itemId, mappingItemId) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/itemMappingConf/getConfInfo',
+        url: '/api/itemMappingConf/getConfInfo',
         method: 'get',
         params: params
     });
@@ -46,7 +46,7 @@ export function getColumns(tableName) {
         tableName: tableName
     };
     return itemAdminRequest({
-        url: '/vue/itemMappingConf/getColumns',
+        url: '/api/itemMappingConf/getColumns',
         method: 'get',
         params: params
     });
@@ -56,7 +56,7 @@ export function getColumns(tableName) {
 export function saveOrUpdate(itemMappingConf) {
     const data = qs.stringify(itemMappingConf);
     return itemAdminRequest({
-        url: '/vue/itemMappingConf/saveOrUpdate',
+        url: '/api/itemMappingConf/saveOrUpdate',
         method: 'post',
         data: data
     });
@@ -68,7 +68,7 @@ export function remove(ids) {
         ids: ids
     };
     return itemAdminRequest({
-        url: '/vue/itemMappingConf/remove',
+        url: '/api/itemMappingConf/remove',
         method: 'post',
         params: params
     });

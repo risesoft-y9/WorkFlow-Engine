@@ -39,7 +39,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/rolePerson", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/rolePerson", produces = MediaType.APPLICATION_JSON_VALUE)
 public class RoleRestController {
 
     private final ItemRoleApi itemRoleApi;

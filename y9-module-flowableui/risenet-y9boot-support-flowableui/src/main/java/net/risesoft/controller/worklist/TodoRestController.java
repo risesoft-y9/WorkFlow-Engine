@@ -5,7 +5,6 @@ import java.util.Map;
 
 import javax.validation.Valid;
 
-
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,7 +35,7 @@ import net.risesoft.service.WorkListService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/todo", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/todo", produces = MediaType.APPLICATION_JSON_VALUE)
 public class TodoRestController {
 
     private final WorkListService workListService;

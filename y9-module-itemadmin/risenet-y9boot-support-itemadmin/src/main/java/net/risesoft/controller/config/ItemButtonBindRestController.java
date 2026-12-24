@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,7 +37,7 @@ import net.risesoft.service.core.ItemService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemButtonBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemButtonBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemButtonBindRestController {
 
     private final ItemButtonBindService itemButtonBindService;

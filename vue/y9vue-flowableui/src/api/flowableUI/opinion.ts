@@ -15,7 +15,7 @@ var flowableRequest = new Request();
 export function commonSentencesList() {
     const params = {};
     return flowableRequest({
-        url: '/vue/commonSentences/list',
+        url: '/api/commonSentences/list',
         method: 'get',
         params: params
     });
@@ -27,7 +27,7 @@ export function saveCommonSentences(content) {
         content: content
     };
     return flowableRequest({
-        url: '/vue/commonSentences/save',
+        url: '/api/commonSentences/save',
         method: 'POST',
         params: params
     });
@@ -43,7 +43,7 @@ export function updateUseNumber(id) {
         id
     };
     return flowableRequest({
-        url: '/vue/commonSentences/updateUseNumber',
+        url: '/api/commonSentences/updateUseNumber',
         method: 'POST',
         params: params
     });
@@ -56,7 +56,7 @@ export function editCommonSentences(content, tabIndex) {
         tabIndex: tabIndex
     };
     return flowableRequest({
-        url: '/vue/commonSentences/saveEdit',
+        url: '/api/commonSentences/saveEdit',
         method: 'POST',
         params: params
     });
@@ -68,7 +68,7 @@ export function delCommonSentences(tabIndex) {
         tabIndex: tabIndex
     };
     return flowableRequest({
-        url: '/vue/commonSentences/remove',
+        url: '/api/commonSentences/remove',
         method: 'POST',
         params: params
     });
@@ -80,7 +80,7 @@ export function personalComment(id) {
         id: id
     };
     return flowableRequest({
-        url: '/vue/opinion/newOrModify/personalComment',
+        url: '/api/opinion/newOrModify/personalComment',
         method: 'get',
         params: params
     });
@@ -93,7 +93,7 @@ export function getBindOpinionFrame(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return flowableRequest({
-        url: '/vue/opinion/getBindOpinionFrame',
+        url: '/api/opinion/getBindOpinionFrame',
         method: 'get',
         params: params
     });
@@ -102,7 +102,7 @@ export function getBindOpinionFrame(itemId, processDefinitionId) {
 //获取意见列表
 export function getOpinionList(param: OpinionFrameParam) {
     return flowableRequest({
-        url: '/vue/opinion/personCommentList',
+        url: '/api/opinion/personCommentList',
         method: 'post',
         data: param,
         cType: true
@@ -112,7 +112,7 @@ export function getOpinionList(param: OpinionFrameParam) {
 //保存意见
 export function saveOpinion(param: OpinionParam) {
     return flowableRequest({
-        url: '/vue/opinion/saveOrUpdate',
+        url: '/api/opinion/saveOrUpdate',
         method: 'post',
         data: param,
         cType: true
@@ -125,7 +125,7 @@ export function delOpinion(id) {
         id: id
     };
     return flowableRequest({
-        url: '/vue/opinion/delete',
+        url: '/api/opinion/delete',
         method: 'post',
         params: params
     });

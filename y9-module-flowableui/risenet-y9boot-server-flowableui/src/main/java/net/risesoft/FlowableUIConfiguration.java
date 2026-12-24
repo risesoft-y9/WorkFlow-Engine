@@ -27,7 +27,7 @@ public class FlowableUIConfiguration {
         FilterRegistrationBean<CheckUserLoginFilter4Flowable> filterBean = new FilterRegistrationBean<>();
         filterBean.setFilter(new CheckUserLoginFilter4Flowable());
         filterBean.setAsyncSupported(false);
-        filterBean.addUrlPatterns("/vue/*");
+        filterBean.addUrlPatterns("/api/*");
         return filterBean;
     }
 

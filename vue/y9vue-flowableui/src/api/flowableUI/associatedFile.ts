@@ -16,7 +16,7 @@ export function getAssociatedFileList(processSerialNumber) {
         processSerialNumber: processSerialNumber
     };
     return flowableRequest({
-        url: '/vue/associatedFile/getAssociatedFileList',
+        url: '/api/associatedFile/getAssociatedFileList',
         method: 'get',
         params: params
     });
@@ -29,7 +29,7 @@ export function delAssociatedFile(processSerialNumber, processInstanceIds) {
         processInstanceIds: processInstanceIds
     };
     return flowableRequest({
-        url: '/vue/associatedFile/delAssociatedFile',
+        url: '/api/associatedFile/delAssociatedFile',
         method: 'POST',
         params: params
     });
@@ -44,7 +44,7 @@ export function getAssociatedDoneList(itemId, title, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/associatedFile/getDoneList',
+        url: '/api/associatedFile/getDoneList',
         method: 'get',
         params: params
     });
@@ -57,7 +57,7 @@ export function saveAssociatedFile(processSerialNumber, processInstanceIds) {
         processInstanceIds: processInstanceIds
     };
     return flowableRequest({
-        url: '/vue/associatedFile/saveAssociatedFile',
+        url: '/api/associatedFile/saveAssociatedFile',
         method: 'post',
         params: params
     });

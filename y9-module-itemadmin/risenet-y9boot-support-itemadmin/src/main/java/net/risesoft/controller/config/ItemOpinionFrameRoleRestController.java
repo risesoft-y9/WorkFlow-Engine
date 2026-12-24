@@ -22,7 +22,7 @@ import net.risesoft.service.config.ItemOpinionFrameRoleService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemOpinionFrameRole", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemOpinionFrameRole", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemOpinionFrameRoleRestController {
 
     private final ItemOpinionFrameRoleService itemOpinionFrameRoleService;

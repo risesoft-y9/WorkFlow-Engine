@@ -20,7 +20,7 @@ export function getBindPreFormByItemId(itemId) {
         itemId
     };
     return flowableRequest({
-        url: '/vue/y9form/getBindPreFormByItemId',
+        url: '/api/y9form/getBindPreFormByItemId',
         method: 'get',
         params: params
     });
@@ -33,7 +33,7 @@ export function savePreFormData(itemId, formId, jsonData) {
     formData.append('formId', formId);
     formData.append('jsonData', jsonData);
     return flowableRequest({
-        url: '/vue/y9form/savePreFormData',
+        url: '/api/y9form/savePreFormData',
         method: 'post',
         data: formData
     });

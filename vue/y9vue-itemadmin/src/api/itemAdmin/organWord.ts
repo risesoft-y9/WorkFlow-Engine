@@ -18,7 +18,7 @@ export const organWordApi = {
     organWordList() {
         const params = {};
         return itemAdminRequest({
-            url: '/vue/organWord/organWordList',
+            url: '/api/organWord/organWordList',
             method: 'get',
             params: params
         });
@@ -30,7 +30,7 @@ export const organWordApi = {
             id: id
         };
         return itemAdminRequest({
-            url: '/vue/organWord/getOrganWord',
+            url: '/api/organWord/getOrganWord',
             method: 'get',
             params: params
         });
@@ -43,7 +43,7 @@ export const organWordApi = {
             custom: custom
         };
         return itemAdminRequest({
-            url: '/vue/organWord/checkCustom',
+            url: '/api/organWord/checkCustom',
             method: 'get',
             params: params
         });
@@ -53,7 +53,7 @@ export const organWordApi = {
     saveOrganWord(organWord) {
         const data = qs.stringify(organWord);
         return itemAdminRequest({
-            url: '/vue/organWord/saveOrUpdate',
+            url: '/api/organWord/saveOrUpdate',
             method: 'post',
             data: data
         });
@@ -65,7 +65,7 @@ export const organWordApi = {
             organWordId: organWordId
         };
         return itemAdminRequest({
-            url: '/vue/organWord/removeOrganWords',
+            url: '/api/organWord/removeOrganWords',
             method: 'post',
             params: params
         });
@@ -77,7 +77,7 @@ export const organWordApi = {
             organWordId: organWordId
         };
         return itemAdminRequest({
-            url: '/vue/organWordProperty/propertyList',
+            url: '/api/organWordProperty/propertyList',
             method: 'get',
             params: params
         });
@@ -89,7 +89,7 @@ export const organWordApi = {
             id: id
         };
         return itemAdminRequest({
-            url: '/vue/organWordProperty/getOrganWordProperty',
+            url: '/api/organWordProperty/getOrganWordProperty',
             method: 'get',
             params: params
         });
@@ -99,7 +99,7 @@ export const organWordApi = {
     saveProperty(organWordProperty) {
         const data = qs.stringify(organWordProperty);
         return itemAdminRequest({
-            url: '/vue/organWordProperty/save',
+            url: '/api/organWordProperty/save',
             method: 'post',
             data: data
         });
@@ -111,7 +111,7 @@ export const organWordApi = {
             propertyIds: propertyIds
         };
         return itemAdminRequest({
-            url: '/vue/organWordProperty/removeProperty',
+            url: '/api/organWordProperty/removeProperty',
             method: 'post',
             params: params
         });

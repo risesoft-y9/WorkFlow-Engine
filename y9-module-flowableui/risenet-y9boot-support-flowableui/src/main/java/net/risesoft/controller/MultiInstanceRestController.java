@@ -45,7 +45,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/vue/multiInstance", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/multiInstance", produces = MediaType.APPLICATION_JSON_VALUE)
 public class MultiInstanceRestController {
 
     private final MultiInstanceService multiInstanceService;

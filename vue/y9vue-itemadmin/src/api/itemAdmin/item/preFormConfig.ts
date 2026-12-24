@@ -18,7 +18,7 @@ export function getBindList(itemId) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/preFormBind/getBindList',
+        url: '/api/preFormBind/getBindList',
         method: 'get',
         params: params
     });
@@ -30,7 +30,7 @@ export function deleteBindForm(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/preFormBind/deleteBind',
+        url: '/api/preFormBind/deleteBind',
         method: 'post',
         params: params
     });
@@ -44,7 +44,7 @@ export function saveBindForm(itemId, formId, formName) {
         formName
     };
     return itemAdminRequest({
-        url: '/vue/preFormBind/saveBindForm',
+        url: '/api/preFormBind/saveBindForm',
         method: 'post',
         params: params
     });
@@ -58,7 +58,7 @@ export function getY9FormList(itemId, systemName, formName) {
         formName
     };
     return itemAdminRequest({
-        url: '/vue/preFormBind/getFormList',
+        url: '/api/preFormBind/getFormList',
         method: 'get',
         params: params
     });

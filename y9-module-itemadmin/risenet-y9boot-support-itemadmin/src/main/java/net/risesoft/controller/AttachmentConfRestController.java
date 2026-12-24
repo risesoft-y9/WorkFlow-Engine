@@ -20,7 +20,7 @@ import net.risesoft.util.CommentUtil;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/attachmentConf", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/attachmentConf", produces = MediaType.APPLICATION_JSON_VALUE)
 public class AttachmentConfRestController {
 
     private final AttachmentConfService attachmentConfService;

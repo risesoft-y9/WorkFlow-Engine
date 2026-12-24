@@ -33,7 +33,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/dynamicRole", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/dynamicRole", produces = MediaType.APPLICATION_JSON_VALUE)
 public class DynamicRoleRestController {
 
     private final DynamicRoleService dynamicRoleService;

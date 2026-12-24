@@ -29,7 +29,7 @@ import net.risesoft.service.TodoService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/workList", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/workList", produces = MediaType.APPLICATION_JSON_VALUE)
 public class WorkListRestController {
 
     private final TodoService todoService;

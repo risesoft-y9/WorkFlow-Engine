@@ -21,7 +21,7 @@ export function getUserChoiseData(itemId, routeToTask, processDefinitionId, task
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/userChoise/userChoiseData',
+        url: '/api/userChoise/userChoiseData',
         method: 'get',
         params: params
     });
@@ -33,7 +33,7 @@ export function getUserCount(userChoice) {
         userChoice: userChoice
     };
     return flowableRequest({
-        url: '/vue/rolePerson/getUserCount',
+        url: '/api/rolePerson/getUserCount',
         method: 'get',
         params: params
     });

@@ -23,7 +23,7 @@ import net.risesoft.service.organword.OrganWordService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/organWord", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/organWord", produces = MediaType.APPLICATION_JSON_VALUE)
 public class OrganWordController {
 
     private final OrganWordService organWordService;

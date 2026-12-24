@@ -33,7 +33,7 @@ import net.risesoft.service.form.Y9TableService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/interfaceParamsBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/interfaceParamsBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemInterfaceParamsBindController {
 
     private final ItemInterfaceParamsBindService itemInterfaceParamsBindService;

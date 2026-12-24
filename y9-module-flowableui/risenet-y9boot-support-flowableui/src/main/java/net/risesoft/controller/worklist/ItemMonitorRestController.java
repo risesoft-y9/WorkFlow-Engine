@@ -27,7 +27,7 @@ import net.risesoft.service.ItemMonitorService;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/vue/itemMonitor", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemMonitor", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemMonitorRestController {
 
     private final ItemMonitorService itemMonitorService;

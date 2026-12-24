@@ -60,11 +60,11 @@ export default (serve) => {
                     secure: true,
                     pathRewrite: { '^/.*/sso': '/sso' }
                 }
-                // '/flowableUI.*/(.*)/vue': {
+                // '/flowableUI.*/(.*)/api': {
                 //     target: process.env.VUE_APP_APIHOST,
                 //     changeOrigin: true,
                 //     secure: true,
-                //     pathRewrite: { "^/flowableUI.*/(.*)/vue": "/$1/vue" }
+                //     pathRewrite: { "^/flowableUI.*/(.*)/api": "/$1/api" }
                 //   },
             },
             cors: true,

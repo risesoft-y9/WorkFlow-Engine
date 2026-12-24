@@ -23,7 +23,7 @@ export function getAssignee(itemId, taskKey) {
         taskKey
     };
     return flowableRequest({
-        url: '/vue/quickSend/getAssignee',
+        url: '/api/quickSend/getAssignee',
         method: 'get',
         params: params
     });
@@ -43,7 +43,7 @@ export function saveOrUpdate(itemId, taskKey, assignee) {
         assignee
     };
     return flowableRequest({
-        url: '/vue/quickSend/saveOrUpdate',
+        url: '/api/quickSend/saveOrUpdate',
         method: 'POST',
         params: params
     });

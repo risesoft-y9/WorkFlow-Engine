@@ -37,7 +37,7 @@ import net.risesoft.y9.Y9FlowableHolder;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/processParam", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/processParam", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ProcessParamRestController {
 
     private final ProcessParamApi processParamApi;

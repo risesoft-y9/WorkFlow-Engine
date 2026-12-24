@@ -5,7 +5,6 @@ import java.util.Map;
 
 import javax.validation.constraints.NotBlank;
 
-
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
@@ -35,7 +34,7 @@ import net.risesoft.pojo.Y9Result;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/draft", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/draft", produces = MediaType.APPLICATION_JSON_VALUE)
 public class DraftRestController {
 
     private final DraftApi draftApi;

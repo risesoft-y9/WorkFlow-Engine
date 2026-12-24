@@ -19,7 +19,7 @@ export const buttonApi = {
             reason: reason
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/takeback',
+            url: '/api/buttonOperation/takeback',
             method: 'post',
             params: params
         });
@@ -32,7 +32,7 @@ export const buttonApi = {
             reason: reason
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/specialComplete',
+            url: '/api/buttonOperation/specialComplete',
             method: 'post',
             params: params
         });
@@ -44,7 +44,7 @@ export const buttonApi = {
             taskId: taskId
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/getTaskList',
+            url: '/api/buttonOperation/getTaskList',
             method: 'get',
             params: params
         });
@@ -57,7 +57,7 @@ export const buttonApi = {
             reason: reason
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/rollback',
+            url: '/api/buttonOperation/rollback',
             method: 'post',
             params: params
         });
@@ -72,7 +72,7 @@ export const buttonApi = {
             reason: reason
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/rollBack2History',
+            url: '/api/buttonOperation/rollBack2History',
             method: 'post',
             params: params
         });
@@ -85,7 +85,7 @@ export const buttonApi = {
             reason: '退回拟稿人'
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/rollbackToStartor',
+            url: '/api/buttonOperation/rollbackToStartor',
             method: 'post',
             params: params
         });
@@ -97,7 +97,7 @@ export const buttonApi = {
             taskId: taskId
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/rollbackToSender',
+            url: '/api/buttonOperation/rollbackToSender',
             method: 'post',
             params: params
         });
@@ -109,7 +109,7 @@ export const buttonApi = {
             taskId: taskId
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/handleParallel',
+            url: '/api/buttonOperation/handleParallel',
             method: 'post',
             params: params
         });
@@ -121,7 +121,7 @@ export const buttonApi = {
             taskId: taskId
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/getHandleSerial',
+            url: '/api/buttonOperation/getHandleSerial',
             method: 'get',
             params: params
         });
@@ -133,7 +133,7 @@ export const buttonApi = {
             taskId: taskId
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/handleSerial',
+            url: '/api/buttonOperation/handleSerial',
             method: 'post',
             params: params
         });
@@ -145,7 +145,7 @@ export const buttonApi = {
             taskId: taskId
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/claim',
+            url: '/api/buttonOperation/claim',
             method: 'post',
             params: params
         });
@@ -157,7 +157,7 @@ export const buttonApi = {
             taskId: taskId
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/refuseClaim',
+            url: '/api/buttonOperation/refuseClaim',
             method: 'post',
             params: params
         });
@@ -169,7 +169,7 @@ export const buttonApi = {
             taskId: taskId
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/unclaim',
+            url: '/api/buttonOperation/unclaim',
             method: 'post',
             params: params
         });
@@ -183,7 +183,7 @@ export const buttonApi = {
             routeToTask: routeToTask
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/directSend',
+            url: '/api/buttonOperation/directSend',
             method: 'post',
             params: params
         });
@@ -195,7 +195,7 @@ export const buttonApi = {
             taskId: taskId
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/sendToSender',
+            url: '/api/buttonOperation/sendToSender',
             method: 'post',
             params: params
         });
@@ -207,7 +207,7 @@ export const buttonApi = {
             taskId: taskId
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/sendToStartor',
+            url: '/api/buttonOperation/sendToStartor',
             method: 'post',
             params: params
         });
@@ -220,7 +220,7 @@ export const buttonApi = {
             infoOvert: infoOvert
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/complete',
+            url: '/api/buttonOperation/complete',
             method: 'post',
             params: params
         });
@@ -232,7 +232,7 @@ export const buttonApi = {
             processInstanceIds: processInstanceIds
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/extend/multipleResumeToDo',
+            url: '/api/buttonOperation/extend/multipleResumeToDo',
             method: 'post',
             params: params
         });
@@ -244,7 +244,7 @@ export const buttonApi = {
             taskId: taskId
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/getParallelNames',
+            url: '/api/buttonOperation/getParallelNames',
             method: 'get',
             params: params
         });
@@ -259,7 +259,7 @@ export const buttonApi = {
             processSerialNumber: processSerialNumber
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/signTaskConfig',
+            url: '/api/buttonOperation/signTaskConfig',
             method: 'get',
             params: params
         });
@@ -287,7 +287,7 @@ export const buttonApi = {
             infoOvert: infoOvert
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/customProcessHandle',
+            url: '/api/buttonOperation/customProcessHandle',
             method: 'post',
             params: params
         });
@@ -300,7 +300,7 @@ export const buttonApi = {
             processSerialNumber: processSerialNumber
         };
         return flowableRequest({
-            url: '/vue/buttonOperation/submitTo',
+            url: '/api/buttonOperation/submitTo',
             method: 'post',
             params: params
         });
@@ -310,7 +310,7 @@ export const buttonApi = {
 //重定向(选择任意流程节点重定向)
 export function reposition(param: ForwardingParam) {
     return flowableRequest({
-        url: '/vue/buttonOperation/reposition',
+        url: '/api/buttonOperation/reposition',
         method: 'post',
         data: param,
         cType: true
@@ -320,7 +320,7 @@ export function reposition(param: ForwardingParam) {
 //发送
 export function forwarding(param: ForwardingParam) {
     return flowableRequest({
-        url: '/vue/buttonOperation/forwarding',
+        url: '/api/buttonOperation/forwarding',
         method: 'post',
         data: param,
         cType: true
@@ -334,7 +334,7 @@ export function getTargetNodes(processDefinitionId, taskDefKey) {
         taskDefKey: taskDefKey
     };
     return flowableRequest({
-        url: '/vue/buttonOperation/getTargetNodes',
+        url: '/api/buttonOperation/getTargetNodes',
         method: 'get',
         params: params
     });
@@ -346,7 +346,7 @@ export function getCustomProcessTaskList(processSerialNumber) {
         processSerialNumber: processSerialNumber
     };
     return flowableRequest({
-        url: '/vue/buttonOperation/getCustomProcessTaskList',
+        url: '/api/buttonOperation/getCustomProcessTaskList',
         method: 'get',
         params: params
     });
@@ -358,7 +358,7 @@ export function getContainEndEvent4UserTask(processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return flowableRequest({
-        url: '/vue/buttonOperation/getContainEndEvent4UserTask',
+        url: '/api/buttonOperation/getContainEndEvent4UserTask',
         method: 'get',
         params: params
     });
@@ -373,7 +373,7 @@ export function saveCustomProcess(itemId, processSerialNumber, processDefinition
         jsonData: jsonData
     };
     return flowableRequest({
-        url: '/vue/buttonOperation/saveCustomProcess',
+        url: '/api/buttonOperation/saveCustomProcess',
         method: 'post',
         params: params
     });

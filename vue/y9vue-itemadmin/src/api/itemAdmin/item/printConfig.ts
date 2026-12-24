@@ -18,7 +18,7 @@ export function getBindTemplateList(itemId) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/printTemplate/getBindTemplateList',
+        url: '/api/printTemplate/getBindTemplateList',
         method: 'get',
         params: params
     });
@@ -30,7 +30,7 @@ export function deleteBindPrintTemplate(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/printTemplate/deleteBindPrintTemplate',
+        url: '/api/printTemplate/deleteBindPrintTemplate',
         method: 'post',
         params: params
     });
@@ -46,7 +46,7 @@ export function saveBindTemplate(itemId, templateId, templateName, templateType,
         templateUrl: templateUrl
     };
     return itemAdminRequest({
-        url: '/vue/printTemplate/saveBindTemplate',
+        url: '/api/printTemplate/saveBindTemplate',
         method: 'post',
         params: params
     });
@@ -59,7 +59,7 @@ export function getPrintFormList(itemId, formName) {
         formName: formName
     };
     return itemAdminRequest({
-        url: '/vue/y9form/item/getPrintFormList',
+        url: '/api/y9form/item/getPrintFormList',
         method: 'get',
         params: params
     });

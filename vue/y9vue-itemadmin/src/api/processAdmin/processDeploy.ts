@@ -18,7 +18,7 @@ export function getDeployList() {
         resourceId: ''
     };
     return processAdminRequest({
-        url: '/vue/repository/list',
+        url: '/api/repository/list',
         method: 'get',
         params: params
     });
@@ -29,7 +29,7 @@ export function deploy(file) {
     let formData = new FormData();
     formData.append('file', file);
     return processAdminRequest({
-        url: '/vue/repository/deploy',
+        url: '/api/repository/deploy',
         method: 'post',
         data: formData
     });
@@ -41,7 +41,7 @@ export function deleteDeploy(deploymentId) {
         deploymentId: deploymentId
     };
     return processAdminRequest({
-        url: '/vue/repository/delete',
+        url: '/api/repository/delete',
         method: 'post',
         params: params
     });
@@ -54,7 +54,7 @@ export function switchSuspendOrActive(state, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return processAdminRequest({
-        url: '/vue/repository/switchSuspendOrActive',
+        url: '/api/repository/switchSuspendOrActive',
         method: 'post',
         params: params
     });
@@ -68,7 +68,7 @@ export function graphTrace(resourceType, processInstanceId, processDefinitionId)
         processDefinitionId: processDefinitionId
     };
     return processAdminRequest({
-        url: '/vue/repository/process-instance',
+        url: '/api/repository/process-instance',
         method: 'post',
         params: params
     });
@@ -77,7 +77,7 @@ export function graphTrace(resourceType, processInstanceId, processDefinitionId)
 //获取流程变量
 export function getProcessXml(params) {
     return processAdminRequest({
-        url: '/vue/repository/processInstanceXml',
+        url: '/api/repository/processInstanceXml',
         method: 'get',
         params: params
     });

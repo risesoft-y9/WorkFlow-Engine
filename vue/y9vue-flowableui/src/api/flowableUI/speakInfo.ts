@@ -16,7 +16,7 @@ export function speakInfoList(processInstanceId) {
         processInstanceId: processInstanceId
     };
     return flowableRequest({
-        url: '/vue/speakInfo/speakInfoList',
+        url: '/api/speakInfo/speakInfoList',
         method: 'get',
         params: params
     });
@@ -29,7 +29,7 @@ export function saveSpeakInfo(processInstanceId, content) {
         content: content
     };
     return flowableRequest({
-        url: '/vue/speakInfo/saveOrUpdate',
+        url: '/api/speakInfo/saveOrUpdate',
         method: 'post',
         params: params
     });
@@ -41,7 +41,7 @@ export function delSpeakInfo(id) {
         id: id
     };
     return flowableRequest({
-        url: '/vue/speakInfo/deleteById',
+        url: '/api/speakInfo/deleteById',
         method: 'post',
         params: params
     });

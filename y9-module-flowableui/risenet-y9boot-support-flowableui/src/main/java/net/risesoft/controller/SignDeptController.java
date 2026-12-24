@@ -2,7 +2,6 @@ package net.risesoft.controller;
 
 import java.util.List;
 
-
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,7 +29,7 @@ import net.risesoft.pojo.Y9Result;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/signDept", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/signDept", produces = MediaType.APPLICATION_JSON_VALUE)
 @Slf4j
 public class SignDeptController {
 

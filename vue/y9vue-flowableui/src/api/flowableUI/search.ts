@@ -24,7 +24,7 @@ export function getSearchList(searchName, itemId, userName, state, year, page, r
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/search/list',
+        url: '/api/search/list',
         method: 'get',
         params: params
     });
@@ -42,7 +42,7 @@ export function getYuejianList(searchName, itemId, userName, state, year, page, 
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/search/chaoSongList',
+        url: '/api/search/chaoSongList',
         method: 'get',
         params: params
     });
@@ -52,7 +52,7 @@ export function getYuejianList(searchName, itemId, userName, state, year, page, 
 export function getMyItemList() {
     const params = {};
     return flowableRequest({
-        url: '/vue/main/getMyItemList',
+        url: '/api/main/getMyItemList',
         method: 'get',
         params: params
     });
@@ -70,7 +70,7 @@ export function getEmailList(title, userName, fileType, startDate, endDate, page
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/search/getEmailList',
+        url: '/api/search/getEmailList',
         method: 'get',
         params: params
     });

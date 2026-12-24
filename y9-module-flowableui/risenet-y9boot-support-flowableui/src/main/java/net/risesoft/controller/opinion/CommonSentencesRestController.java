@@ -31,7 +31,7 @@ import net.risesoft.pojo.Y9Result;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/commonSentences", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/commonSentences", produces = MediaType.APPLICATION_JSON_VALUE)
 public class CommonSentencesRestController {
 
     private final CommonSentencesApi commonSentencesApi;

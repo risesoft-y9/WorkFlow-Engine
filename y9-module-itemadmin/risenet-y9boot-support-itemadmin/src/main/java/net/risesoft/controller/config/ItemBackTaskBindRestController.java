@@ -2,7 +2,6 @@ package net.risesoft.controller.config;
 
 import java.util.List;
 
-
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,7 +28,7 @@ import net.risesoft.y9.util.Y9Util;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/itemBackTaskBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/itemBackTaskBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemBackTaskBindRestController {
 
     private final ItemBackTaskConfService itemBackTaskConfService;

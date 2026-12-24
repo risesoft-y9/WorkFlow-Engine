@@ -20,7 +20,7 @@ export function findByCustom(itemId, processDefinitionId, taskDefKey, custom) {
         custom: custom
     };
     return flowableRequest({
-        url: '/vue/organWord/findByCustom',
+        url: '/api/organWord/findByCustom',
         method: 'get',
         params: params
     });
@@ -34,7 +34,7 @@ export function findByCustomNumber(itemId, processDefinitionId, taskDefKey) {
         taskDefKey: taskDefKey
     };
     return flowableRequest({
-        url: '/vue/organWord/findByCustomNumber',
+        url: '/api/organWord/findByCustomNumber',
         method: 'get',
         params: params
     });
@@ -50,7 +50,7 @@ export function getNumber(itemId, custom, characterValue, year) {
         common: 2
     };
     return flowableRequest({
-        url: '/vue/organWord/getNumber',
+        url: '/api/organWord/getNumber',
         method: 'get',
         params: params
     });
@@ -63,7 +63,7 @@ export function getTempNumber(itemId, custom) {
         custom: custom
     };
     return flowableRequest({
-        url: '/vue/organWord/getTempNumber',
+        url: '/api/organWord/getTempNumber',
         method: 'get',
         params: params
     });
@@ -81,7 +81,7 @@ export function checkNumber(itemId, custom, characterValue, year, number, proces
         common: 2
     };
     return flowableRequest({
-        url: '/vue/organWord/checkNumber',
+        url: '/api/organWord/checkNumber',
         method: 'post',
         params: params
     });
@@ -96,7 +96,7 @@ export function saveNumberString(custom, itemId, numberString, processSerialNumb
         numberString: numberString
     };
     return flowableRequest({
-        url: '/vue/organWord/saveNumberString',
+        url: '/api/organWord/saveNumberString',
         method: 'post',
         params: params
     });

@@ -27,7 +27,7 @@ import net.risesoft.y9.Y9FlowableHolder;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/smsDetail", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/smsDetail", produces = MediaType.APPLICATION_JSON_VALUE)
 public class SmsRestController {
 
     private final SmsDetailApi smsDetailApi;

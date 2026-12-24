@@ -25,7 +25,7 @@ import net.risesoft.service.SignDeptOutService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/signDept", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/signDept", produces = MediaType.APPLICATION_JSON_VALUE)
 public class SignDeptRestController {
 
     private final SignDeptOutService signDeptOutService;

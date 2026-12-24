@@ -16,7 +16,7 @@ var itemAdminRequest = new Request();
 export function getAppList() {
     const params = {};
     return itemAdminRequest({
-        url: '/vue/y9form/table/getAppList',
+        url: '/api/y9form/table/getAppList',
         method: 'get',
         params: params
     });
@@ -30,7 +30,7 @@ export function getTables(systemName, page, rows) {
         rows: rows
     };
     return itemAdminRequest({
-        url: '/vue/y9form/table/getTables',
+        url: '/api/y9form/table/getTables',
         method: 'get',
         params: params
     });
@@ -42,7 +42,7 @@ export function getAllTables(name) {
         name: name
     };
     return itemAdminRequest({
-        url: '/vue/y9form/table/getAllTables',
+        url: '/api/y9form/table/getAllTables',
         method: 'get',
         params: params
     });
@@ -56,7 +56,7 @@ export function addDataBaseTable(tableName, systemName, systemCnName) {
         systemCnName: systemCnName
     };
     return itemAdminRequest({
-        url: '/vue/y9form/table/addDataBaseTable',
+        url: '/api/y9form/table/addDataBaseTable',
         method: 'post',
         params: params
     });
@@ -68,7 +68,7 @@ export function removeTable(id) {
         ids: id
     };
     return itemAdminRequest({
-        url: '/vue/y9form/table/removeTable',
+        url: '/api/y9form/table/removeTable',
         method: 'post',
         params: params
     });
@@ -80,7 +80,7 @@ export function getTable(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/y9form/table/newOrModifyTable',
+        url: '/api/y9form/table/newOrModifyTable',
         method: 'get',
         params: params
     });
@@ -92,7 +92,7 @@ export function getTableFieldList(tableId) {
         tableId: tableId
     };
     return itemAdminRequest({
-        url: '/vue/y9form/tableField/getTableFieldList',
+        url: '/api/y9form/tableField/getTableFieldList',
         method: 'get',
         params: params
     });
@@ -105,7 +105,7 @@ export function getFieldInfo(id, tableId) {
         tableId: tableId
     };
     return itemAdminRequest({
-        url: '/vue/y9form/tableField/newOrModifyField',
+        url: '/api/y9form/tableField/newOrModifyField',
         method: 'get',
         params: params
     });
@@ -114,7 +114,7 @@ export function getFieldInfo(id, tableId) {
 //保存表字段信息
 export function saveField(field) {
     return itemAdminRequest({
-        url: '/vue/y9form/tableField/saveField',
+        url: '/api/y9form/tableField/saveField',
         method: 'post',
         params: field
     });
@@ -126,7 +126,7 @@ export function saveTable(table, fields) {
     formData.append('tables', table);
     formData.append('fields', fields);
     return itemAdminRequest({
-        url: '/vue/y9form/table/saveTable',
+        url: '/api/y9form/table/saveTable',
         method: 'post',
         data: formData
     });
@@ -138,7 +138,7 @@ export function buildTable(table, fields) {
     formData.append('tables', table);
     formData.append('fields', fields);
     return itemAdminRequest({
-        url: '/vue/y9form/table/buildTable',
+        url: '/api/y9form/table/buildTable',
         method: 'post',
         data: formData
     });
@@ -150,7 +150,7 @@ export function updateTable(table, fields) {
     formData.append('tables', table);
     formData.append('fields', fields);
     return itemAdminRequest({
-        url: '/vue/y9form/table/updateTable',
+        url: '/api/y9form/table/updateTable',
         method: 'post',
         data: formData
     });
@@ -162,7 +162,7 @@ export function checkTableExist(tableName) {
         tableName: tableName
     };
     return itemAdminRequest({
-        url: '/vue/y9form/table/checkTableExist',
+        url: '/api/y9form/table/checkTableExist',
         method: 'get',
         params: params
     });
@@ -176,7 +176,7 @@ export function getFormList(systemName, page, rows) {
         rows: rows
     };
     return itemAdminRequest({
-        url: '/vue/y9form/getFormList',
+        url: '/api/y9form/getFormList',
         method: 'get',
         params: params
     });
@@ -188,7 +188,7 @@ export function getForm(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/y9form/getForm',
+        url: '/api/y9form/getForm',
         method: 'get',
         params: params
     });
@@ -200,7 +200,7 @@ export function removeForm(ids) {
         ids: ids
     };
     return itemAdminRequest({
-        url: '/vue/y9form/removeForm',
+        url: '/api/y9form/removeForm',
         method: 'post',
         params: params
     });
@@ -209,7 +209,7 @@ export function removeForm(ids) {
 //保存表单
 export function newOrModifyForm(data) {
     return itemAdminRequest({
-        url: '/vue/y9form/newOrModifyForm',
+        url: '/api/y9form/newOrModifyForm',
         method: 'post',
         params: data
     });
@@ -226,7 +226,7 @@ export function saveFormJson(id, formJson) {
     // };
     // const data = qs.stringify(params);
     return itemAdminRequest({
-        url: '/vue/y9form/saveFormJson',
+        url: '/api/y9form/saveFormJson',
         method: 'post',
         data: formData
     });
@@ -240,7 +240,7 @@ export function saveFormField(formId, fieldJson) {
     };
     const data = qs.stringify(params);
     return itemAdminRequest({
-        url: '/vue/y9form/saveFormField',
+        url: '/api/y9form/saveFormField',
         method: 'post',
         data: data
     });
@@ -260,7 +260,7 @@ export function getFormBindFieldList(formId, page, rows) {
         rows
     };
     return itemAdminRequest({
-        url: '/vue/y9form/getFormBindFieldList',
+        url: '/api/y9form/getFormBindFieldList',
         method: 'get',
         params: params
     });
@@ -276,7 +276,7 @@ export function deleteFormFieldBind(id) {
         id
     };
     return itemAdminRequest({
-        url: '/vue/y9form/deleteFormFieldBind',
+        url: '/api/y9form/deleteFormFieldBind',
         method: 'post',
         params: params
     });
@@ -292,7 +292,7 @@ export function deleteByFormId(formId) {
         formId
     };
     return itemAdminRequest({
-        url: '/vue/y9form/deleteByFormId',
+        url: '/api/y9form/deleteByFormId',
         method: 'post',
         params: params
     });

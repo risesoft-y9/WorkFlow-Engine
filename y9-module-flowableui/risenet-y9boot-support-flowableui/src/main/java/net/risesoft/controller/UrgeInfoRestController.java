@@ -30,7 +30,7 @@ import net.risesoft.service.FlowableUrgeInfoService;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/vue/urgeInfo", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/urgeInfo", produces = MediaType.APPLICATION_JSON_VALUE)
 public class UrgeInfoRestController {
 
     private final FlowableUrgeInfoService flowableUrgeInfoService;

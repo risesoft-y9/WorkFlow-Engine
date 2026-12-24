@@ -20,7 +20,7 @@ export function countList(leaveType, userName, deptName, startTime, endTime) {
         endTime: endTime
     };
     return flowableRequest({
-        url: '/vue/leaveCount/countList',
+        url: '/api/leaveCount/countList',
         method: 'get',
         params: params
     });

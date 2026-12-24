@@ -60,7 +60,7 @@ import net.risesoft.y9public.service.Y9FileStoreService;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/vue/attachment", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/attachment", produces = MediaType.APPLICATION_JSON_VALUE)
 public class AttachmentRestController {
 
     private final Y9FileStoreService y9FileStoreService;

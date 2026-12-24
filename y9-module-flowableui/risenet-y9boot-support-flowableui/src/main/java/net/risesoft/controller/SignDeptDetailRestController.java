@@ -47,7 +47,7 @@ import net.risesoft.y9.json.Y9JsonUtil;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/signDeptDetail", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/signDeptDetail", produces = MediaType.APPLICATION_JSON_VALUE)
 public class SignDeptDetailRestController {
 
     private final SignDeptDetailApi signDeptDetailApi;

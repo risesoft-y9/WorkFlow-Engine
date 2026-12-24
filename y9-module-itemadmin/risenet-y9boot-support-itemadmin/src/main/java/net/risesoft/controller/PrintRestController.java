@@ -34,7 +34,7 @@ import net.risesoft.util.Y9DateTimeUtils;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/printTemplate", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/printTemplate", produces = MediaType.APPLICATION_JSON_VALUE)
 public class PrintRestController {
 
     private final PrintTemplateService printTemplateService;

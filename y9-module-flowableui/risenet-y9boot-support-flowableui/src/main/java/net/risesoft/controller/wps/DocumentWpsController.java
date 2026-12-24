@@ -69,7 +69,7 @@ import cn.wps.yun.model.User;
 import cn.wps.yun.model.WebofficeEditorGetUrlRequest;
 
 @RestController
-@RequestMapping("/docWps")
+@RequestMapping("/api/docWps")
 @Slf4j
 @Validated
 @RequiredArgsConstructor

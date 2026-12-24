@@ -49,7 +49,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 @RequiredArgsConstructor
 @RestController
 @Slf4j
-@RequestMapping(value = "/vue/remindInstance", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/remindInstance", produces = MediaType.APPLICATION_JSON_VALUE)
 public class RemindInstanceRestController {
 
     private static final String REMINDTYPE_KEY = "remindType";

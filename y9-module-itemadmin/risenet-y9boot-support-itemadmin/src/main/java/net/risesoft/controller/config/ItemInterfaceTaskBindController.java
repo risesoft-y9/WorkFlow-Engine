@@ -2,7 +2,6 @@ package net.risesoft.controller.config;
 
 import java.util.List;
 
-
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,7 +25,7 @@ import net.risesoft.service.config.ItemInterfaceTaskBindService;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/interfaceTaskBind", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/interfaceTaskBind", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ItemInterfaceTaskBindController {
 
     private final ProcessDefinitionApi processDefinitionApi;

@@ -6,7 +6,6 @@ import java.util.Map;
 
 import javax.validation.constraints.NotBlank;
 
-
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
@@ -38,7 +37,7 @@ import net.risesoft.y9.json.Y9JsonUtil;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/opinionSign", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/opinionSign", produces = MediaType.APPLICATION_JSON_VALUE)
 public class OpinionSignRestController {
 
     private final OpinionSignApi opinionSignApi;

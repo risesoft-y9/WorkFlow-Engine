@@ -24,7 +24,7 @@ import net.risesoft.service.SearchService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/search", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/search", produces = MediaType.APPLICATION_JSON_VALUE)
 public class SearchRestController {
 
     private final SearchService searchService;

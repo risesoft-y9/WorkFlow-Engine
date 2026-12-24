@@ -40,7 +40,7 @@ import net.risesoft.y9.util.Y9BeanUtil;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/vue/wordTemplate", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/wordTemplate", produces = MediaType.APPLICATION_JSON_VALUE)
 public class WordTemplateRestController {
 
     private final WordTemplateService wordTemplateService;

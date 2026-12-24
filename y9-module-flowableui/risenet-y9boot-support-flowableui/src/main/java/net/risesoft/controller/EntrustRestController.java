@@ -37,7 +37,7 @@ import net.risesoft.y9.json.Y9JsonUtil;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/entrust", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/api/entrust", produces = MediaType.APPLICATION_JSON_VALUE)
 public class EntrustRestController {
 
     private final EntrustApi entrustApi;

@@ -21,7 +21,7 @@ export function getProcessInstanceList(processDefinitionId, itemId, page, rows) 
         rows: rows
     };
     return itemAdminRequest({
-        url: '/vue/dataTransfer/getProcessInstanceList',
+        url: '/api/dataTransfer/getProcessInstanceList',
         method: 'get',
         params: params
     });
@@ -34,7 +34,7 @@ export function dataTransfer(processDefinitionId, processInstanceId) {
         processInstanceId: processInstanceId
     };
     return itemAdminRequest({
-        url: '/vue/dataTransfer/dataTransfer',
+        url: '/api/dataTransfer/dataTransfer',
         method: 'post',
         params: params
     });

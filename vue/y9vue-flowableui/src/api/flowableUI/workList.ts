@@ -17,7 +17,7 @@ export function getAllCountItems(itemId) {
         itemId
     };
     return flowableRequest({
-        url: '/vue/main/getCount4Item',
+        url: '/api/main/getCount4Item',
         method: 'get',
         params
     });
@@ -32,7 +32,7 @@ export function getTodoList(itemId, searchTerm, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/workList/todoList',
+        url: '/api/workList/todoList',
         method: 'get',
         params: params
     });
@@ -47,7 +47,7 @@ export function getDoingList(itemId, searchTerm, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/workList/doingList',
+        url: '/api/workList/doingList',
         method: 'get',
         params: params
     });
@@ -62,7 +62,7 @@ export function getDoneList(itemId, searchTerm, page, rows) {
         rows: rows
     };
     return flowableRequest({
-        url: '/vue/workList/doneList',
+        url: '/api/workList/doneList',
         method: 'get',
         params: params
     });
@@ -81,7 +81,7 @@ export function viewConf(itemId, viewType) {
         viewType
     };
     return flowableRequest({
-        url: '/vue/viewConf/list',
+        url: '/api/viewConf/list',
         method: 'get',
         params: params
     });
@@ -118,7 +118,7 @@ export function getQueryList(itemId, state, createDate, tableName, searchMapStr,
     formData.append('page', page);
     formData.append('rows', rows);
     return flowableRequest({
-        url: '/vue/workList/queryList',
+        url: '/api/workList/queryList',
         method: 'post',
         data: formData
     });

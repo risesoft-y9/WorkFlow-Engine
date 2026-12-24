@@ -20,7 +20,7 @@ export function getBpmList(processDefinitionId, itemId) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/y9form/item/getBpmList',
+        url: '/api/y9form/item/getBpmList',
         method: 'get',
         params: params
     });
@@ -34,7 +34,7 @@ export function getBindList(itemId, procDefId, taskDefKey) {
         taskDefKey: taskDefKey
     };
     return itemAdminRequest({
-        url: '/vue/y9form/item/bindList',
+        url: '/api/y9form/item/bindList',
         method: 'get',
         params: params
     });
@@ -48,7 +48,7 @@ export function getMobileBindList(itemId, procDefId, taskDefKey) {
         taskDefKey: taskDefKey
     };
     return itemAdminRequest({
-        url: '/vue/y9form/item/mobileBindList',
+        url: '/api/y9form/item/mobileBindList',
         method: 'get',
         params: params
     });
@@ -63,7 +63,7 @@ export function getFormList(itemId, procDefId, taskDefKey, systemName) {
         systemName: systemName
     };
     return itemAdminRequest({
-        url: '/vue/y9form/item/formList',
+        url: '/api/y9form/item/formList',
         method: 'get',
         params: params
     });
@@ -75,7 +75,7 @@ export function getY9FormList(systemName) {
         systemName: systemName
     };
     return itemAdminRequest({
-        url: '/vue/y9form/item/getformList',
+        url: '/api/y9form/item/getformList',
         method: 'get',
         params: params
     });
@@ -88,7 +88,7 @@ export function getBindForm(id, procDefId) {
         procDefId: procDefId
     };
     return itemAdminRequest({
-        url: '/vue/y9form/item/getBindForm',
+        url: '/api/y9form/item/getBindForm',
         method: 'get',
         params: params
     });
@@ -98,7 +98,7 @@ export function getBindForm(id, procDefId) {
 export function saveBindForm(bind) {
     const data = qs.stringify(bind);
     return itemAdminRequest({
-        url: '/vue/y9form/item/saveBind',
+        url: '/api/y9form/item/saveBind',
         method: 'post',
         data: data
     });
@@ -114,7 +114,7 @@ export function saveFormBind(bindType, formInfos, itemId, processDefinitionId, t
         taskDefKey: taskDefKey
     };
     return itemAdminRequest({
-        url: '/vue/y9form/item/saveFormBind',
+        url: '/api/y9form/item/saveFormBind',
         method: 'post',
         params: params
     });
@@ -127,7 +127,7 @@ export function saveOrder(idAndTabIndexs) {
     };
     const data = qs.stringify(params);
     return itemAdminRequest({
-        url: '/vue/y9form/item/saveOrder',
+        url: '/api/y9form/item/saveOrder',
         method: 'post',
         data: data
     });
@@ -137,7 +137,7 @@ export function saveOrder(idAndTabIndexs) {
 export function saveMobileBind(bind) {
     const data = qs.stringify(bind);
     return itemAdminRequest({
-        url: '/vue/y9form/item/saveMobileBind',
+        url: '/api/y9form/item/saveMobileBind',
         method: 'post',
         data: data
     });
@@ -149,7 +149,7 @@ export function deleteBind(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/y9form/item/deleteBind',
+        url: '/api/y9form/item/deleteBind',
         method: 'post',
         params: params
     });
@@ -161,7 +161,7 @@ export function deleteMobileBind(id) {
         id: id
     };
     return itemAdminRequest({
-        url: '/vue/y9form/item/deleteMobileBind',
+        url: '/api/y9form/item/deleteMobileBind',
         method: 'post',
         params: params
     });
@@ -174,7 +174,7 @@ export function copyForm(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return itemAdminRequest({
-        url: '/vue/y9form/item/copyForm',
+        url: '/api/y9form/item/copyForm',
         method: 'post',
         params: params
     });
@@ -188,7 +188,7 @@ export function copyForm(itemId, processDefinitionId) {
 export function saveTabSetting(bind) {
     const data = qs.stringify(bind);
     return itemAdminRequest({
-        url: '/vue/y9form/item/saveTabSetting',
+        url: '/api/y9form/item/saveTabSetting',
         method: 'post',
         data: data
     });

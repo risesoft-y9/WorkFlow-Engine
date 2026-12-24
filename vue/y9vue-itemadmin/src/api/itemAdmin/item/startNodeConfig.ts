@@ -20,7 +20,7 @@ export function getBpmList(processDefinitionId, itemId) {
         itemId: itemId
     };
     return itemAdminRequest({
-        url: '/vue/itemStartNodeRole/getBpmList',
+        url: '/api/itemStartNodeRole/getBpmList',
         method: 'get',
         params: params
     });
@@ -33,7 +33,7 @@ export function copyBind(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return itemAdminRequest({
-        url: '/vue/itemStartNodeRole/copyBind',
+        url: '/api/itemStartNodeRole/copyBind',
         method: 'post',
         params: params
     });
@@ -48,7 +48,7 @@ export function bindRole(itemId, processDefinitionId, taskDefKey, roleIds) {
         roleIds: roleIds
     };
     return itemAdminRequest({
-        url: '/vue/itemStartNodeRole/saveRole',
+        url: '/api/itemStartNodeRole/saveRole',
         method: 'post',
         params: params
     });
@@ -63,7 +63,7 @@ export function removeRole(itemId, processDefinitionId, taskDefKey, roleIds) {
         roleIds: roleIds
     };
     return itemAdminRequest({
-        url: '/vue/itemStartNodeRole/remove',
+        url: '/api/itemStartNodeRole/remove',
         method: 'post',
         params: params
     });
@@ -77,7 +77,7 @@ export function getRoleList(itemId, processDefinitionId, taskDefKey) {
         taskDefKey: taskDefKey
     };
     return itemAdminRequest({
-        url: '/vue/itemStartNodeRole/list',
+        url: '/api/itemStartNodeRole/list',
         method: 'get',
         params: params
     });
@@ -89,7 +89,7 @@ export function getNodeList(itemId, processDefinitionId) {
         processDefinitionId: processDefinitionId
     };
     return itemAdminRequest({
-        url: '/vue/itemStartNodeRole/getNodeList',
+        url: '/api/itemStartNodeRole/getNodeList',
         method: 'get',
         params: params
     });
@@ -101,7 +101,7 @@ export function saveOrder(idAndTabIndexs) {
     };
     const data = qs.stringify(params);
     return itemAdminRequest({
-        url: '/vue/itemStartNodeRole/saveOrder',
+        url: '/api/itemStartNodeRole/saveOrder',
         method: 'post',
         data: data
     });
