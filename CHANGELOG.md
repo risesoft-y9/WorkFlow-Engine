@@ -1,3 +1,84 @@
+## v9.6.12 2026-12-24
+
+### Added
+
+- Kafka 主题名、Elasticsearch 索引名支持通过配置文件加前缀
+
+### Changed
+
+- ⚠️**统一接口前缀为 /api、/mobile、/open、/services 等（升级时需调整配置文件的单点登录拦截路径与文件下载链接）**
+- 移除 risenet-y9boot-starter-cache-redis 及相关配置
+- 调整 liquibase 脚本位置，可被其他模块引用
+
+### Fixed
+
+- 注册办件应用 url 不正确的问题
+
+## v9.6.11 2026-09-29
+
+### Added
+
+- 新增事项系统表 FF_ITEM_SYSTEM，新增[事项系统]，初始化新租户事项系统数据，检查所有已存在的租户事项系统表数据
+- 新正文插件
+
+### Changed
+
+- 引入 Apache HttpClient 4.x，新增 Y9RemoteClientUtil 替换 RemoteCallUtil，并将 RemoteCallUtil 标记为过时代码
+- JPA 及 jpaVendor 相关配置属性的优先级对齐 Spring Boot，移除无用及重复配置
+- nacos 的 server-addr、namespace、username 支持从系统环境变量获取
+- 重构初始化代码，可调整系统及应用的"是否自动租用"选项为"是"实现自动租用
+- 重构 layouts 的代码，同时升级部分插件
+- 重构白天黑夜功能、锁屏代码
+- 调整日志用时单位为毫秒，优化日志输出
+- itemAdmin、processAdmin 接口去掉参数名
+- 移除一些固定 id
+- 待办列表处理
+
+### Fixed
+
+- 事项系统不再从事项表中获取，直接从事项系统表中获取
+- 修正版本号、工程名转小写的问题
+
+## v9.6.10 2026-07-07
+
+### Added
+
+- 引入审计日志：办件正文、意见、按钮、附件、抄送、加签减签、删除/恢复待办、任务委托等操作记录审计日志
+- 自定义 Spring Boot 应用的 banner，启动时打印一些有用信息
+- feign client 客户端与服务端默认传递并设置用户、岗位信息，服务端通过 filter 统一处理
+- 添加根据组织节点 id 和部门属性类型查找部门属性对应的部门列表接口
+- 事项扩展属性，页签配置移到事项扩展属性
+- 多步退回配置，退回上一步按钮显示控制，多步退回添加退回原因显示和退回标识
+- 添加忽略的文件类型
+
+### Changed
+
+- 全面优化工作流相关 API：接口移除租户 Id、参数改用 DTO 接收，参数较多或值较长时改用 JSON 提交
+- 微服务间 api 调用注入接口而不是具体实现；Y9FlowableHolder 移除 OrgUnit
+- 调整系统默认数据源与租户数据源
+- 使用 lombok 构造注入并生成 SLF4J Logger，公共 lombok.config 提取到根目录
+- 从 risenet-y9boot-common-util 拆分出 risenet-y9boot-common-poi
+- 事项管理更名为工作流引擎，接口调整到合理的包中
+- 组织架构树搜索优化
+- 表单保存逻辑、发送、保存意见等业务代码优化
+- 指定 feignClient 拦截器拦截路径
+- 退回按钮、抄送按钮通过按钮配置显示，退回起草节点修改
+- 添加事项时初始化四个列表的默认视图，事项实体有变化时发布事件
+- 移除我的协作（cplane）及未使用的 api
+
+### Fixed
+
+- 异步线程未设置租户 ID 的问题
+- liquibase 的 includeAll 按字典序排序导致 changelog 执行顺序不正确的问题
+- 起草时未保存表单直接签写意见，意见审计日志获取不到流程参数导致空指针异常的问题
+- service 之间的循环依赖问题
+- 流程监控 OrgUnit 重复 ID 导致的 Duplicate key 错误
+- 代码合并导致的方法缺失与引用失败
+- 移动端回收站打开办件时 formJson 为 null 的问题
+- 打开文件预览失败、选取打印表单变全选的问题
+- 数据转换异常、processSerialNumbers 为空时查询报错的问题
+- 优化循环调用接口
+
 ## v9.6.9 2026-02-03
 
 ### Added
