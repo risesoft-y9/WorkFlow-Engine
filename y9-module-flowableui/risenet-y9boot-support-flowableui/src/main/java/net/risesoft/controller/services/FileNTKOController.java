@@ -2,6 +2,7 @@ package net.risesoft.controller.services;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 import javax.servlet.ServletOutputStream;
@@ -28,7 +29,6 @@ import net.risesoft.log.FlowableOperationTypeEnum;
 import net.risesoft.log.annotation.FlowableLog;
 import net.risesoft.model.itemadmin.AttachmentModel;
 import net.risesoft.model.user.UserInfo;
-import net.risesoft.y9.Y9Context;
 import net.risesoft.y9.Y9LoginUserHolder;
 import net.risesoft.y9public.entity.Y9FileStore;
 import net.risesoft.y9public.service.Y9FileStoreService;
@@ -123,10 +123,10 @@ public class FileNTKOController {
             AttachmentModel file = attachmentApi.getFile(fileId).getData();
             MultipartHttpServletRequest multipartRequest = (MultipartHttpServletRequest)request;
             MultipartFile multipartFile = multipartRequest.getFile("currentDoc");
-            String fullPath =
-                Y9FileStore.buildPath(Y9Context.getSystemName(), tenantId, "attachmentFile", processSerialNumber);
-            Y9FileStore y9FileStore =
-                y9FileStoreService.uploadFile(multipartFile.getInputStream(), fullPath, file.getName());
+            Y9FileStore y9FileStore;
+            try (InputStream inputStream = multipartFile.getInputStream()) {
+                y9FileStore = y9FileStoreService.uploadFile(inputStream, file.getName());
+            }
             result = attachmentApi.updateFile(fileId, y9FileStore.getDisplayFileSize(), taskId, y9FileStore.getId())
                 .getData();
         } catch (Exception e) {

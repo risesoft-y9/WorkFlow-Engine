@@ -1,5 +1,7 @@
 package net.risesoft.controller.word;
 
+import java.io.InputStream;
+
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
@@ -26,7 +28,6 @@ import net.risesoft.model.platform.org.OrgUnit;
 import net.risesoft.pojo.Y9Result;
 import net.risesoft.service.AuditLogSaveService;
 import net.risesoft.util.Y9DownloadUtil;
-import net.risesoft.y9.Y9Context;
 import net.risesoft.y9.Y9FlowableHolder;
 import net.risesoft.y9.Y9LoginUserHolder;
 import net.risesoft.y9public.entity.Y9FileStore;
@@ -132,7 +133,6 @@ public class NewWordController {
     public Y9Result<Object> saveWord(@RequestParam String processSerialNumber,
         @RequestParam(required = false) String taskId, @RequestParam MultipartFile file) {
         try {
-            String tenantId = Y9LoginUserHolder.getTenantId();
             // 处理文件名
             String fileName = Y9DownloadUtil.extractFileName(file.getOriginalFilename());
             // 验证文件类型
@@ -142,7 +142,7 @@ public class NewWordController {
             // 确定是否套红
             String isTaoHong = "0";
             // 上传文件
-            Y9FileStore y9FileStore = uploadFile(file, tenantId, processSerialNumber, title + fileType);
+            Y9FileStore y9FileStore = uploadFile(file, title + fileType);
             // 保存正文信息
             boolean uploadSuccess = saveWordInfo(title, fileType, processSerialNumber, isTaoHong, taskId, y9FileStore);
             if (uploadSuccess) {
@@ -177,10 +177,10 @@ public class NewWordController {
     /**
      * 上传文件到文件存储服务
      */
-    private Y9FileStore uploadFile(MultipartFile file, String tenantId, String processSerialNumber, String fileName)
-        throws Exception {
-        String fullPath = Y9FileStore.buildPath(Y9Context.getSystemName(), tenantId, "word", processSerialNumber);
-        return y9FileStoreService.uploadFile(file.getInputStream(), fullPath, fileName);
+    private Y9FileStore uploadFile(MultipartFile file, String fileName) throws Exception {
+        try (InputStream inputStream = file.getInputStream()) {
+            return y9FileStoreService.uploadFile(inputStream, fileName);
+        }
     }
 
 }

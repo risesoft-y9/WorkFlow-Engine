@@ -1,5 +1,6 @@
 package net.risesoft.controller.word;
 
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.List;
 
@@ -28,7 +29,6 @@ import net.risesoft.model.itemadmin.DocumentWordModel;
 import net.risesoft.model.user.UserInfo;
 import net.risesoft.pojo.Y9Result;
 import net.risesoft.util.Y9DownloadUtil;
-import net.risesoft.y9.Y9Context;
 import net.risesoft.y9.Y9LoginUserHolder;
 import net.risesoft.y9public.entity.Y9FileStore;
 import net.risesoft.y9public.service.Y9FileStoreService;
@@ -146,14 +146,14 @@ public class DocumentWordRestController {
         MultipartFile file) {
         UserInfo person = Y9LoginUserHolder.getUserInfo();
         String userId = person.getPersonId();
-        String tenantId = Y9LoginUserHolder.getTenantId();
         try {
             DocumentWordModel oldModel = documentWordApi.findWordById(oldId).getData();
             String originalFilename = file.getOriginalFilename();
             String fileName = FilenameUtils.getName(originalFilename);
-            String fullPath =
-                Y9FileStore.buildPath(Y9Context.getSystemName(), tenantId, "word", oldModel.getProcessSerialNumber());
-            Y9FileStore y9FileStore = y9FileStoreService.uploadFile(file.getInputStream(), fullPath, fileName);
+            Y9FileStore y9FileStore;
+            try (InputStream inputStream = file.getInputStream()) {
+                y9FileStore = y9FileStoreService.uploadFile(inputStream, fileName);
+            }
             DocumentWordModel model = new DocumentWordModel();
             model.setId(Y9IdGenerator.genId());
             model.setFileType(oldModel.getFileType());

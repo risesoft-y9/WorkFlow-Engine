@@ -33,8 +33,6 @@ import net.risesoft.pojo.Y9Result;
 import net.risesoft.repository.template.WordTemplateRepository;
 import net.risesoft.service.BookMarkBindService;
 import net.risesoft.service.template.WordTemplateService;
-import net.risesoft.util.Y9DateTimeUtils;
-import net.risesoft.y9.Y9Context;
 import net.risesoft.y9.Y9LoginUserHolder;
 import net.risesoft.y9.util.word.Y9WordTool4Doc;
 import net.risesoft.y9.util.word.Y9WordTool4Docx;
@@ -211,9 +209,10 @@ public class WordTemplateServiceImpl implements WordTemplateService {
                 fileName = file.getOriginalFilename();
             }
             wordTemplate.setFileName(fileName);
-            String fullPath =
-                Y9FileStore.buildPath(Y9Context.getSystemName(), "wordTemplate", Y9DateTimeUtils.formatCurrentDate());
-            Y9FileStore y9FileStore = y9FileStoreService.uploadFile(file.getInputStream(), fullPath, fileName);
+            Y9FileStore y9FileStore;
+            try (InputStream inputStream = file.getInputStream()) {
+                y9FileStore = y9FileStoreService.uploadFile(inputStream, fileName);
+            }
             wordTemplate.setPersonId(person.getPersonId());
             wordTemplate.setPersonName(person.getName());
             wordTemplate.setBureauId(orgUnitApi.getOrgUnitBureau(tenantId, personId).getData().getId());

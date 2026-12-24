@@ -1,5 +1,6 @@
 package net.risesoft.service.impl;
 
+import java.io.ByteArrayInputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.io.Writer;
@@ -50,7 +51,6 @@ import net.risesoft.model.itemadmin.TaskTimeConfModel;
 import net.risesoft.pojo.Y9Result;
 import net.risesoft.service.InterfaceMethodService;
 import net.risesoft.util.Y9DateTimeUtils;
-import net.risesoft.y9.Y9Context;
 import net.risesoft.y9.Y9FlowableHolder;
 import net.risesoft.y9.Y9LoginUserHolder;
 import net.risesoft.y9.configuration.Y9Properties;
@@ -909,10 +909,9 @@ public class InterfaceMethodServiceImpl implements InterfaceMethodService {
     }
 
     private String saveFile(String processSerialNumber, String fileStr, String fileType) throws Exception {
-        String fullPath = "/" + Y9Context.getSystemName() + "/" + processSerialNumber;
         byte[] file = Base64.getDecoder().decode(fileStr);
-        Y9FileStore y9FileStore = y9FileStoreService.uploadFile(file, fullPath,
-            processSerialNumber + Y9DateTimeUtils.formatCurrentDateTimeCompact() + "." + fileType);
+        String fileName = processSerialNumber + Y9DateTimeUtils.formatCurrentDateTimeCompact() + "." + fileType;
+        Y9FileStore y9FileStore = y9FileStoreService.uploadFile(new ByteArrayInputStream(file), fileName);
         String downloadUrl = "";
         if (y9FileStore != null) {
             downloadUrl = y9Config.getCommon().getProcessAdminBaseUrl() + "/s/" + y9FileStore.getId() + "." + fileType;
