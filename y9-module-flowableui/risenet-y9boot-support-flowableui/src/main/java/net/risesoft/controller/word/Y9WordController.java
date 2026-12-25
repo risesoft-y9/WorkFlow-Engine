@@ -5,6 +5,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.HashMap;
 import java.util.List;
@@ -44,7 +45,6 @@ import net.risesoft.model.itemadmin.core.ProcessParamModel;
 import net.risesoft.model.user.UserInfo;
 import net.risesoft.service.AuditLogSaveService;
 import net.risesoft.util.Y9DownloadUtil;
-import net.risesoft.y9.Y9Context;
 import net.risesoft.y9.Y9LoginUserHolder;
 import net.risesoft.y9public.entity.Y9FileStore;
 import net.risesoft.y9public.service.Y9FileStoreService;
@@ -334,15 +334,15 @@ public class Y9WordController {
         @RequestParam(required = false) String taskId, HttpServletRequest request, HttpServletResponse response) {
         response.setContentType("text/html; charset=utf-8");
         response.setHeader("Cache-Control", "no-cache");
-        String tenantId = Y9LoginUserHolder.getTenantId();
         MultipartHttpServletRequest multipartRequest = (MultipartHttpServletRequest)request;
         MultipartFile multipartFile = multipartRequest.getFile("currentDoc");
         String result = "success:false";
         try {
             String title = getDocumentTitle(processSerialNumber);
-            String fullPath = Y9FileStore.buildPath(Y9Context.getSystemName(), tenantId, "PDF", processSerialNumber);
-            Y9FileStore y9FileStore =
-                y9FileStoreService.uploadFile(multipartFile.getInputStream(), fullPath, title + fileType);
+            Y9FileStore y9FileStore;
+            try (InputStream inputStream = multipartFile.getInputStream()) {
+                y9FileStore = y9FileStoreService.uploadFile(inputStream, title + fileType);
+            }
             Boolean result2 =
                 y9WordApi
                     .uploadWord(title, fileType, processSerialNumber, isTaoHong, "", taskId,
@@ -412,7 +412,6 @@ public class Y9WordController {
         result.put(UtilConsts.SUCCESS, false);
         result.put("msg", "上传失败");
         try {
-            String tenantId = Y9LoginUserHolder.getTenantId();
             // 处理文件名
             String fileName = Y9DownloadUtil.extractFileName(file.getOriginalFilename());
             // 验证文件类型
@@ -426,7 +425,7 @@ public class Y9WordController {
             // 确定是否套红
             String isTaoHong = determineTaoHongStatus(fileType);
             // 上传文件
-            Y9FileStore y9FileStore = uploadFile(file, tenantId, processSerialNumber, title, fileType);
+            Y9FileStore y9FileStore = uploadFile(file, title, fileType);
             // 保存正文信息
             boolean uploadSuccess = saveWordInfo(title, fileType, processSerialNumber, isTaoHong, taskId, y9FileStore);
             if (uploadSuccess) {
@@ -448,10 +447,10 @@ public class Y9WordController {
     /**
      * 上传文件到文件存储服务
      */
-    private Y9FileStore uploadFile(MultipartFile file, String tenantId, String processSerialNumber, String title,
-        String fileType) throws Exception {
-        String fullPath = Y9FileStore.buildPath(Y9Context.getSystemName(), tenantId, "word", processSerialNumber);
-        return y9FileStoreService.uploadFile(file.getInputStream(), fullPath, title + fileType);
+    private Y9FileStore uploadFile(MultipartFile file, String title, String fileType) throws Exception {
+        try (InputStream inputStream = file.getInputStream()) {
+            return y9FileStoreService.uploadFile(inputStream, title + fileType);
+        }
     }
 
     /**
@@ -472,7 +471,6 @@ public class Y9WordController {
         @RequestParam(required = false) String isTaoHong, @RequestParam String processSerialNumber,
         @RequestParam(required = false) String processInstanceId, @RequestParam(required = false) String taskId,
         @RequestParam(required = false) String docCategory, HttpServletRequest request) {
-        String tenantId = Y9LoginUserHolder.getTenantId();
         MultipartHttpServletRequest multipartRequest = (MultipartHttpServletRequest)request;
         MultipartFile multipartFile = multipartRequest.getFile("currentDoc");
         String title;
@@ -487,9 +485,10 @@ public class Y9WordController {
                 documentTitle = processModel.getTitle();
             }
             title = documentTitle != null ? documentTitle : "正文";
-            String fullPath = Y9FileStore.buildPath(Y9Context.getSystemName(), tenantId, "word", processSerialNumber);
-            Y9FileStore y9FileStore =
-                y9FileStoreService.uploadFile(multipartFile.getInputStream(), fullPath, title + fileType);
+            Y9FileStore y9FileStore;
+            try (InputStream inputStream = multipartFile.getInputStream()) {
+                y9FileStore = y9FileStoreService.uploadFile(inputStream, title + fileType);
+            }
             Boolean result2 =
                 y9WordApi
                     .uploadWord(title, fileType, processSerialNumber, isTaoHong, docCategory, taskId,

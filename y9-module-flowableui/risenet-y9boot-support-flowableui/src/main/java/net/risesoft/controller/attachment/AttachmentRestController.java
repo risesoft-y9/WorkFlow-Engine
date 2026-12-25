@@ -1,6 +1,7 @@
 package net.risesoft.controller.attachment;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -41,7 +42,6 @@ import net.risesoft.model.platform.org.OrgUnit;
 import net.risesoft.pojo.Y9Page;
 import net.risesoft.pojo.Y9Result;
 import net.risesoft.service.AttachmentService;
-import net.risesoft.y9.Y9Context;
 import net.risesoft.y9.Y9FlowableHolder;
 import net.risesoft.y9.Y9LoginUserHolder;
 import net.risesoft.y9.util.Y9FileUtil;
@@ -190,9 +190,10 @@ public class AttachmentRestController {
             }
             String originalFilename = file.getOriginalFilename();
             String fileName = FilenameUtils.getName(originalFilename);
-            String fullPath =
-                "/" + Y9Context.getSystemName() + "/" + tenantId + "/attachmentFile" + "/" + processSerialNumber;
-            Y9FileStore y9FileStore = y9FileStoreService.uploadFile(file.getInputStream(), fullPath, fileName);
+            Y9FileStore y9FileStore;
+            try (InputStream inputStream = file.getInputStream()) {
+                y9FileStore = y9FileStoreService.uploadFile(inputStream, fileName);
+            }
             String storeId = y9FileStore.getId();
             String fileSize =
                 Y9FileUtil.getDisplayFileSize(y9FileStore.getFileSize() != null ? y9FileStore.getFileSize() : 0);

@@ -181,16 +181,16 @@ public class AttachmentServiceImpl implements AttachmentService {
     @Override
     public Y9Result<String> upload(MultipartFile file, String processInstanceId, String taskId, String describes,
         String processSerialNumber, String fileSource) {
-        String tenantId = Y9LoginUserHolder.getTenantId();
         try {
             if (StringUtils.isNotBlank(describes)) {
                 describes = URLDecoder.decode(describes, StandardCharsets.UTF_8);
             }
             String originalFilename = file.getOriginalFilename();
             String fileName = FilenameUtils.getName(originalFilename);
-            String fullPath =
-                String.format("/%s/%s/attachmentFile/%s", Y9Context.getSystemName(), tenantId, processSerialNumber);
-            Y9FileStore y9FileStore = y9FileStoreService.uploadFile(file.getInputStream(), fullPath, fileName);
+            Y9FileStore y9FileStore;
+            try (InputStream inputStream = file.getInputStream()) {
+                y9FileStore = y9FileStoreService.uploadFile(inputStream, fileName);
+            }
             String storeId = y9FileStore.getId();
             String fileSize =
                 Y9FileUtil.getDisplayFileSize(y9FileStore.getFileSize() != null ? y9FileStore.getFileSize() : 0);

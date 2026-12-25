@@ -187,6 +187,7 @@ y9:
             #etcdAddress: http://localhost:2379  #有多个时逗号分隔
             apiBasePackages: net.risesoft.controller.mobile #有多个时逗号分隔
         file:
+            downloadUrlSigningSecret: 111111
             base64FileName: false
             encryptionFileContent: false
             #privateKey:

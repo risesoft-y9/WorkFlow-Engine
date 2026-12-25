@@ -189,6 +189,7 @@ y9:
         userOnlineBaseUrl: http://localhost:7056/server-useronline
     feature:
         file:
+            downloadUrlSigningSecret: 111111
             base64FileName: false
             encryptionFileContent: false
             #privateKey:

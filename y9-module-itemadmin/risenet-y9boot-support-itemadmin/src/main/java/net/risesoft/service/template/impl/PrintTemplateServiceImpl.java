@@ -1,5 +1,6 @@
 package net.risesoft.service.template.impl;
 
+import java.io.InputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -26,8 +27,6 @@ import net.risesoft.pojo.Y9Result;
 import net.risesoft.repository.template.ItemPrintTemplateBindRepository;
 import net.risesoft.repository.template.PrintTemplateRepository;
 import net.risesoft.service.template.PrintTemplateService;
-import net.risesoft.util.Y9DateTimeUtils;
-import net.risesoft.y9.Y9Context;
 import net.risesoft.y9.Y9LoginUserHolder;
 import net.risesoft.y9public.entity.Y9FileStore;
 import net.risesoft.y9public.service.Y9FileStoreService;
@@ -242,9 +241,10 @@ public class PrintTemplateServiceImpl implements PrintTemplateService {
                 fileName = file.getOriginalFilename();
             }
             printTemplate.setFileName(fileName);
-            String fullPath =
-                Y9FileStore.buildPath(Y9Context.getSystemName(), "printTemplate", Y9DateTimeUtils.formatCurrentDate());
-            Y9FileStore y9FileStore = y9FileStoreService.uploadFile(file.getInputStream(), fullPath, fileName);
+            Y9FileStore y9FileStore;
+            try (InputStream inputStream = file.getInputStream()) {
+                y9FileStore = y9FileStoreService.uploadFile(inputStream, fileName);
+            }
             printTemplate.setPersonId(person.getPersonId());
             printTemplate.setPersonName(person.getName());
             printTemplate.setTenantId(Y9LoginUserHolder.getTenantId());

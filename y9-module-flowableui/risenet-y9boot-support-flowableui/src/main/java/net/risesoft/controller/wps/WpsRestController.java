@@ -2,6 +2,7 @@ package net.risesoft.controller.wps;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.HashMap;
 import java.util.List;
@@ -34,7 +35,6 @@ import net.risesoft.model.platform.org.OrgUnit;
 import net.risesoft.model.user.UserInfo;
 import net.risesoft.service.AuditLogSaveService;
 import net.risesoft.util.Y9DownloadUtil;
-import net.risesoft.y9.Y9Context;
 import net.risesoft.y9.Y9LoginUserHolder;
 import net.risesoft.y9public.entity.Y9FileStore;
 import net.risesoft.y9public.service.Y9FileStoreService;
@@ -268,7 +268,7 @@ public class WpsRestController {
             // 获取文档标题
             String title = getDocumentTitle(tenantId, processInstanceId);
             // 上传文件
-            Y9FileStore y9FileStore = uploadFile(file, tenantId, processSerialNumber, title, fileType);
+            Y9FileStore y9FileStore = uploadFile(file, title, fileType);
             // 保存正文信息
             boolean uploadSuccess =
                 saveWordInfo(tenantId, userId, title, fileType, processSerialNumber, isTaoHong, taskId, y9FileStore);
@@ -293,16 +293,14 @@ public class WpsRestController {
      * 上传文件到文件存储服务
      *
      * @param file 上传的文件
-     * @param tenantId 租户ID
-     * @param processSerialNumber 流程编号
      * @param title 文档标题
      * @param fileType 文件类型
      * @return Y9FileStore 对象
      * @throws Exception 上传异常
      */
-    private Y9FileStore uploadFile(MultipartFile file, String tenantId, String processSerialNumber, String title,
-        String fileType) throws Exception {
-        String fullPath = Y9FileStore.buildPath(Y9Context.getSystemName(), tenantId, "word", processSerialNumber);
-        return y9FileStoreService.uploadFile(file.getInputStream(), fullPath, title + fileType);
+    private Y9FileStore uploadFile(MultipartFile file, String title, String fileType) throws Exception {
+        try (InputStream inputStream = file.getInputStream()) {
+            return y9FileStoreService.uploadFile(inputStream, title + fileType);
+        }
     }
 }
