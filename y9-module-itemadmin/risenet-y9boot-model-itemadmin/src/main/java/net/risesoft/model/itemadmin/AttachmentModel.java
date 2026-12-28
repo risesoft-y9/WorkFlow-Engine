@@ -52,7 +52,7 @@ public class AttachmentModel implements Serializable {
     private String fileSize;
 
     /**
-     * 文件字节数
+     * 文件类型（文件扩展名称）
      */
     private String fileType;
 

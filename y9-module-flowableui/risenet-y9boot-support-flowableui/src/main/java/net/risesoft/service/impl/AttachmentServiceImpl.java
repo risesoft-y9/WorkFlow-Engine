@@ -77,19 +77,23 @@ public class AttachmentServiceImpl implements AttachmentService {
     public void download(String id, String fileName, OutputStream out) {
         try {
             y9FileStoreService.downloadFileToOutputStream(id, out);
-            AuditLogEvent auditLogEvent = AuditLogEvent.builder()
-                .action(FlowableUiAuditLogEnum.ATTACHMENT_DOWNLOAD.getAction())
-                .description(Y9StringUtil.format(FlowableUiAuditLogEnum.ATTACHMENT_DOWNLOAD.getDescription(), fileName))
-                .objectId(id)
-                .oldObject(fileName)
-                .currentObject(null)
-                .build();
-            Y9Context.publishEvent(auditLogEvent);
+            logDownload(id, fileName);
             out.flush();
             out.close();
         } catch (Exception e) {
             LOGGER.error("附件下载失败", e);
         }
+    }
+
+    @Override
+    public void logDownload(String fileStoreId, String fileName) {
+        Y9Context.publishEvent(AuditLogEvent.builder()
+            .action(FlowableUiAuditLogEnum.ATTACHMENT_DOWNLOAD.getAction())
+            .description(Y9StringUtil.format(FlowableUiAuditLogEnum.ATTACHMENT_DOWNLOAD.getDescription(), fileName))
+            .objectId(fileStoreId)
+            .oldObject(fileName)
+            .currentObject(null)
+            .build());
     }
 
     @Override

@@ -27,6 +27,8 @@ public interface AttachmentService {
      */
     void download(String id, String fileName, OutputStream out);
 
+    void logDownload(String fileStoreId, String fileName);
+
     /**
      * 删除附件
      *
