@@ -8,7 +8,6 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.Map;
-
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
@@ -23,10 +22,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-
 import net.risesoft.api.itemadmin.Y9WordApi;
 import net.risesoft.api.itemadmin.core.ProcessParamApi;
 import net.risesoft.api.itemadmin.documentword.DocumentWpsApi;
@@ -43,9 +40,7 @@ import net.risesoft.service.AuditLogSaveService;
 import net.risesoft.service.impl.TaoHongServiceImpl;
 import net.risesoft.util.Y9DownloadUtil;
 import net.risesoft.y9.Y9LoginUserHolder;
-import net.risesoft.y9public.entity.Y9FileStore;
-import net.risesoft.y9public.service.Y9FileStoreService;
-
+import net.risesoft.y9public.service.Y9FileDownloadUrlService;
 import cn.wps.yun.ApiException;
 import cn.wps.yun.api.AppFilesApi;
 import cn.wps.yun.api.UserOrgApi;
@@ -125,12 +120,13 @@ public class DocumentWpsController {
     private static final String YUN_WPS_BASE_PATH_GRAPH = "https://yun.test.cn/graph";
     private static final String DOC_URL_KEY = "docUrl";
     private static final String DOCX_KEY = ".docx";
+
     private final DraftApi draftApi;
     private final ProcessParamApi processParamApi;
     private final DocumentWpsApi documentWpsApi;
-    private final Y9FileStoreService y9FileStoreService;
     private final Y9WordApi y9WordApi;
     private final AuditLogSaveService auditLogSaveService;
+    private final Y9FileDownloadUrlService y9FileDownloadUrlService;
 
     public static void main(String[] args) throws Exception {
         String destDocx = "C:\\Users\\10858\\Desktop\\套红.docx";
@@ -258,8 +254,7 @@ public class DocumentWpsController {
         map.put("y9FileStoreId", "");
         try {
             String y9FileStoreId = y9WordApi.openDocument(processSerialNumber, itemId, "").getData();
-            Y9FileStore y9FileStore = y9FileStoreService.getById(y9FileStoreId);
-            String fileUrl = y9FileStore.getUrl();
+            String fileUrl = y9FileDownloadUrlService.generate(y9FileStoreId);
             map.put("y9FileStoreId", y9FileStoreId);
             map.put("fileUrl", fileUrl);
         } catch (Exception e) {

@@ -5,7 +5,6 @@ import java.io.InputStream;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
-
 import javax.servlet.ServletContext;
 import javax.servlet.ServletOutputStream;
 import javax.servlet.http.HttpServletRequest;
@@ -15,6 +14,7 @@ import javax.validation.constraints.NotBlank;
 
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,10 +25,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.util.UriUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-
 import net.risesoft.api.itemadmin.AttachmentApi;
 import net.risesoft.api.platform.org.OrgUnitApi;
 import net.risesoft.dto.itemadmin.IdsDTO;
@@ -44,10 +44,12 @@ import net.risesoft.pojo.Y9Result;
 import net.risesoft.service.AttachmentService;
 import net.risesoft.y9.Y9FlowableHolder;
 import net.risesoft.y9.Y9LoginUserHolder;
+import net.risesoft.y9.configuration.Y9Properties;
 import net.risesoft.y9.util.Y9FileUtil;
 import net.risesoft.y9.util.mime.ContentDispositionUtil;
 import net.risesoft.y9.util.mime.MediaTypeUtil;
 import net.risesoft.y9public.entity.Y9FileStore;
+import net.risesoft.y9public.service.Y9FileDownloadUrlService;
 import net.risesoft.y9public.service.Y9FileStoreService;
 
 /**
@@ -71,7 +73,11 @@ public class AttachmentRestController {
 
     private final AttachmentService attachmentService;
 
+    private final Y9FileDownloadUrlService downloadUrlService;
+
     private final ServletContext servletContext;
+
+    private final Y9Properties y9Properties;
 
     /**
      * 附件下载
@@ -81,8 +87,8 @@ public class AttachmentRestController {
     @FlowableLog(operationName = "附件下载", operationType = FlowableOperationTypeEnum.DOWNLOAD)
     @GetMapping(value = "/download")
     public void download(@RequestParam @NotBlank String id, HttpServletResponse response) {
+        AttachmentModel model = getAttachment(id);
         try (ServletOutputStream out = response.getOutputStream()) {
-            AttachmentModel model = attachmentApi.findById(id).getData();
             String filename = model.getName();
             String fileStoreId = model.getFileStoreId();
             response.setHeader("Content-disposition", ContentDispositionUtil.standardizeAttachment(filename));
@@ -92,6 +98,38 @@ public class AttachmentRestController {
         } catch (IOException e) {
             LOGGER.warn(e.getMessage(), e);
         }
+    }
+
+    /**
+     * 签发短时下载链接。
+     */
+    @FlowableLog(operationName = "附件下载", operationType = FlowableOperationTypeEnum.DOWNLOAD)
+    @PostMapping(value = "/downloadUrl")
+    public Y9Result<String> downloadUrl(@RequestParam @NotBlank String id) {
+        AttachmentModel attachment = getAttachment(id);
+        String url = downloadUrlService.generate(attachment.getFileStoreId());
+        attachmentService.logDownload(attachment.getFileStoreId(), attachment.getName());
+        return Y9Result.success(url);
+    }
+
+    /**
+     * 签发在线预览所需的短时文件链接。
+     */
+    @PostMapping(value = "/previewUrl")
+    public Y9Result<String> previewUrl(@RequestParam @NotBlank String id) {
+        AttachmentModel attachment = getAttachment(id);
+        String fileUrl = downloadUrlService.generate(attachment.getFileStoreId());
+        String previewBaseUrl = y9Properties.getCommon().getJodconverterBaseUrl();
+        String previewUrl = previewBaseUrl + UriUtils.encode(fileUrl, StandardCharsets.UTF_8);
+        return Y9Result.success(previewUrl);
+    }
+
+    private AttachmentModel getAttachment(String id) {
+        AttachmentModel attachment = attachmentApi.findById(id).getData();
+        if (attachment == null || StringUtils.isBlank(attachment.getFileStoreId())) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "附件不存在");
+        }
+        return attachment;
     }
 
     /**

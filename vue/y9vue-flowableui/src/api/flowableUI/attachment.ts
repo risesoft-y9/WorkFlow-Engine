@@ -43,6 +43,22 @@ export function saveAttachment(processSerialNumber, processInstanceId, taskId, f
     });
 }
 
+export function getAttachmentDownloadUrl(id: string) {
+    return flowableRequest({
+        url: '/api/attachment/downloadUrl',
+        method: 'post',
+        params: { id }
+    });
+}
+
+export function getAttachmentPreviewUrl(id: string) {
+    return flowableRequest({
+        url: '/api/attachment/previewUrl',
+        method: 'post',
+        params: { id }
+    });
+}
+
 //下载附件
 export function download(id) {
     const params = {

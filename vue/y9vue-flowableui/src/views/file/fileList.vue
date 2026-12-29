@@ -98,20 +98,25 @@
                     @on-current-change="handleCurrentChange"
                 >
                     <template #name="{ row, column, index }">
-                        <el-link
-                            :href="row.jodconverterURL"
+                        <el-button
+                            v-if="row.fileStoreId"
+                            link
                             :title="$t('点击预览')"
-                            :underline="false"
-                            target="_blank"
+                            @click="previewAttachment(row.id)"
                             type="primary"
                         >
                             {{ row.name }}
-                        </el-link>
+                        </el-button>
+                        <span v-else>{{ row.name }}</span>
                     </template>
                     <template #opt="{ row, column, index }">
-                        <a :href="downloadUrl + '&id=' + row.id" style="text-decoration: none"
-                            ><i :title="$t('点击下载')" class="ri-download-2-line" style="font-size: 18px"></i
-                        ></a>
+                        <i
+                            v-if="row.fileStoreId"
+                            class="ri-download-2-line"
+                            style="font-size: 18px; cursor: pointer"
+                            :title="$t('点击下载')"
+                            @click="downloadAttachment(row.id)"
+                        ></i>
                     </template>
                 </y9Table>
                 <y9Dialog v-model:config="dialogConfig">
@@ -146,7 +151,13 @@
 
 <script lang="ts" setup>
     import { computed, inject, onMounted, reactive, ref, toRefs } from 'vue';
-    import { delAttachment, getAttachmentList, saveOrder } from '@/api/flowableUI/attachment';
+    import {
+        delAttachment,
+        getAttachmentDownloadUrl,
+        getAttachmentList,
+        getAttachmentPreviewUrl,
+        saveOrder
+    } from '@/api/flowableUI/attachment';
     import settings from '@/settings';
     import y9_storage from '@/utils/storage';
     import { useSettingStore } from '@/store/modules/settingStore';
@@ -231,7 +242,6 @@
         },
         filesList: [],
         loading: false,
-        downloadUrl: '',
         downloadZipUrl: '',
         downloadZipShow: false,
         currentRow: []
@@ -245,7 +255,6 @@
         filesList,
         loading,
         upload,
-        downloadUrl,
         downloadZipUrl,
         downloadZipShow,
         currentRow
@@ -253,10 +262,6 @@
 
     onMounted(() => {
         y9UserInfo.value = y9_storage.getObjectItem('ssoUserInfo');
-        downloadUrl.value =
-            import.meta.env.VUE_APP_CONTEXT +
-            'api/attachment/download?access_token=' +
-            y9_storage.getObjectItem(settings.siteTokenKey, 'access_token');
         downloadZipUrl.value =
             import.meta.env.VUE_APP_CONTEXT +
             'api/attachment/packDownload?access_token=' +
@@ -297,19 +302,12 @@
     }
 
     function reloadTable() {
-        let png = 'png,bmp,jpg,jpeg,gif,tiff,ico,tif';
         downloadZipShow.value = false;
         let page = fileTableConfig.value.pageConfig.currentPage;
         let rows = fileTableConfig.value.pageConfig.pageSize;
         getAttachmentList(props.basicData.processSerialNumber, page, rows).then((res) => {
-            let fileList = res.rows;
-            let serverUrl = import.meta.env.VUE_APP_CONTEXT;
-            if (serverUrl.indexOf('http') == -1) {
-                serverUrl = window.location.origin + import.meta.env.VUE_APP_CONTEXT;
-            }
+            const fileList = res.rows;
             for (let i in fileList) {
-                fileList[i].downloadUrl = serverUrl + 's/' + fileList[i].fileStoreId + '.' + fileList[i].fileType;
-                fileList[i].jodconverterURL = import.meta.env.VUE_APP_JODCONVERTERURL + fileList[i].downloadUrl;
                 fileList[i].uploadTime = fileList[i].uploadTime.substring(0, 16);
             }
             fileTableConfig.value.tableData = fileList;
@@ -320,14 +318,36 @@
         });
     }
 
-    function download(row) {
-        window.open(
-            import.meta.env.VUE_APP_CONTEXT +
-                'api/attachment/download?id=' +
-                row.id +
-                '&access_token=' +
-                y9_storage.getObjectItem(settings.siteTokenKey, 'access_token')
-        );
+    async function downloadAttachment(id: string) {
+        const result = await getAttachmentDownloadUrl(id).catch(() => null);
+        if (result === null) {
+            return;
+        }
+        if (!result?.success || !result.data) {
+            ElMessage.error(result?.msg || '获取附件链接失败');
+            return;
+        }
+        window.location.assign(result.data);
+    }
+
+    async function previewAttachment(id: string) {
+        // 在点击事件里打开预览窗口，避免异步请求完成后被浏览器拦截。
+        const previewWindow = window.open('about:blank', '_blank');
+        if (previewWindow) {
+            previewWindow.opener = null;
+        }
+
+        try {
+            const result = await getAttachmentPreviewUrl(id);
+            if (!result?.success || !result.data) {
+                previewWindow?.close();
+                ElMessage.error(result?.msg || '获取附件链接失败');
+                return;
+            }
+            (previewWindow ?? window).location.assign(result.data);
+        } catch {
+            previewWindow?.close();
+        }
     }
 
     function addFiles() {
